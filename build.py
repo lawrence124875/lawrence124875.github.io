@@ -76,8 +76,8 @@ def url(lang, app=None, slug=None):
 def alternates(variants):
     """variants: {lang: absolute url}"""
     tags = [f'<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in variants.items()]
-    if DEFAULT_LANG in variants:
-        tags.append(f'<link rel="alternate" hreflang="x-default" href="{variants[DEFAULT_LANG]}">')
+    if variants:  # fall back to the first language when there is no English version yet
+        tags.append(f'<link rel="alternate" hreflang="x-default" href="{variants.get(DEFAULT_LANG) or next(iter(variants.values()))}">')
     return "\n".join(tags)
 
 
@@ -196,8 +196,8 @@ def build():
     entries = []
     for loc, variants in sitemap:
         alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in variants.items())
-        if DEFAULT_LANG in variants:
-            alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{variants[DEFAULT_LANG]}"/>'
+        if variants:
+            alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{variants.get(DEFAULT_LANG) or next(iter(variants.values()))}"/>'
         entries.append(f"  <url>\n    <loc>{loc}</loc>{alts}\n  </url>")
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
