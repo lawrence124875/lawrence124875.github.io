@@ -22,13 +22,14 @@ SRC = ROOT / "src"
 OUT = ROOT / "_site"
 BASE = "https://lawrence124875.github.io"
 DEFAULT_LANG = "en"
-APP_ORDER = ["iching", "tarot", "english"]
+APP_ORDER = ["qimen", "iching", "tarot", "english"]
 PLAY = {
+    "qimen": "https://play.google.com/store/apps/details?id=com.lclab.qimen",
     "iching": "https://play.google.com/store/apps/details?id=com.lclab.qiangua",
     "tarot": "https://play.google.com/store/apps/details?id=com.lclab.tarot",
     "english": "https://play.google.com/store/apps/details?id=tw.bcc.englishapp",
 }
-REFLECTION_APPS = {"iching", "tarot"}
+REFLECTION_APPS = {"qimen", "iching", "tarot"}
 # Paths at the repo root that are not part of the published site.
 SKIP = {".git", ".github", "_site", "src", "build.py", "HANDOFF.md", "README.md", ".gitignore"}
 
@@ -172,6 +173,8 @@ def build():
     for lang, t in LANGS.items():
         cards = []
         for app in APP_ORDER:
+            if app not in t["apps"]:  # app not yet introduced in this language
+                continue
             a = t["apps"][app]
             items = by_lang_app.get((lang, app), [])
             cards.append(f"""<section class="card" id="{app}">

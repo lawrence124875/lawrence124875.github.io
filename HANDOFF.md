@@ -1,15 +1,16 @@
 # 內容網站交接檔
 
-用問題型教學文章替三個 App 帶 Google 搜尋流量。專案總交接檔：lawrence124875/english-app-builds 分支 promo-videos 的 promo-videos/HANDOFF.md。
+用問題型教學文章替四個 App 帶 Google 搜尋流量。專案總交接檔：lawrence124875/english-app-builds 分支 promo-videos 的 promo-videos/HANDOFF.md。
 
 ## 結構
 - `build.py`：產生 `_site/`。原有手寫頁面（`index.html`、`tarot-cards/`、`terms/`、`app-ads.txt`）原樣複製，網址不變
 - `src/langs/<語言>.json`：每種語言一檔，介面文字、App 名稱與介紹；`order` 決定語言列表順序，`dir` 可設 `rtl`（阿拉伯文）。各語言分檔，平行的語言 PR 不會互相衝突
 - `src/style.css` 依 `lang` 切換中日韓泰阿字型
-- `src/content/<語言>/<app>/<slug>.md`：文章。app 只能是 `iching`、`tarot`、`english`
+- `src/content/<語言>/<app>/<slug>.md`：文章。app 只能是 `qimen`、`iching`、`tarot`、`english`（`build.py` 的 `PLAY`）
+  - 語言 JSON 的 `apps` 沒有某 App 時，該語首頁不顯示那張卡片（奇門目前只有 zh-TW）
   - 前置欄位：`title`、`description`（必填）、`order`（排序）
   - 不同語言用相同的 `<app>/<slug>` 配對，自動產生 hreflang
-  - 塔羅、易經文章自動加「供自我反思與娛樂」；內文出現 NGSL 時自動加出處
+  - 奇門、塔羅、易經文章自動加「供自我反思與娛樂」；內文出現 NGSL 時自動加出處
   - 文末下載按鈕與延伸閱讀自動產生
 - `src/style.css`：共用樣式，內嵌進每頁，不放追蹤碼
 - `.github/workflows/site.yml`：PR 只建置並檢查 title、description、canonical、hreflang、sitemap；推到 main 後部署 Pages
@@ -20,13 +21,12 @@
 - 開新分支發 PR，不直接推 main
 
 ## 進度
-- 11 語 × 19 篇全部寫完，各自一個 draft PR，base 都是 `content-site`：
-  繁中＋英文 #13（content-site → main）、日 #14、韓 #15、簡中 #16、西 #17、葡 #18、印尼 #19、泰 #20、越 #21、阿 #22
-- #22 另含 RTL 小修：`style.css` 改用 `border/padding-inline-start`、`build.py` 的 RTL 麵包屑改用 ‹
+- 謙卦、光穗塔羅、智慧聽覺巡航：11 語 × 19 篇已上線
+- 奇門羅盤（com.lclab.qimen）：zh-TW 5 篇（新手入門、八門、排盤、吉方位、擇時）在 PR「Add Qimen Compass」。**App 正式版上架後才合併**（封閉測試期間 Play 連結對一般人無效）
 
-## 合併順序
-1. 先把 #14–#22 合併進 `content-site`（各 PR 只動自己的語言檔，不會互相衝突）
-2. 再合併 #13 到 main（合併前先做下方手動事項 1）
+## 待做
+- 奇門文章其餘 10 語：每語一個 PR，同時在該語 `src/langs/<語言>.json` 的 `apps` 加 `qimen`（名稱用 qimen-compass `store/listing.json` 的標題）。術語寫法照 qimen-compass `tools/l10n/glossary.json`（中文＋拼音＋意譯）；關鍵字參考 qimen-content `store/ASO.md`；不寫「占卜、算命」
+- 奇門文章不得引用 App 內判讀文句（qimen-content）
 
 ## 後續可做
 - Search Console 有數據後，依各國曝光補文章或調整標題
