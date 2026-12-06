@@ -32,7 +32,5 @@
 - Search Console 有數據後，依各國曝光補文章或調整標題
 
 ## 使用者手動事項
-1. **Pages 來源**：repo Settings → Pages → Build and deployment → Source 改成「GitHub Actions」（合併 PR 前做）
-2. **Search Console 驗證**：到 https://search.google.com/search-console 新增資源，選「網址前置字元」填 `https://lawrence124875.github.io/`，驗證方式選「HTML 標記」，把 meta 標籤內容交給 Claude 加進 `build.py`（或選「HTML 檔案」，把檔案放到 repo 根目錄）
-3. **提交 sitemap**：驗證後在 Search Console →「Sitemap」提交 `sitemap.xml`
-4. 約 4–6 週後看「成效」報表，各國家的曝光可作為後續語言優先順序的參考
+- 奇門羅盤正式版上架後，合併奇門文章 PR，並在 Search Console 重新提交 sitemap
+- Search Console「成效」報表的各國曝光，作為後續語言優先順序的參考
