@@ -1,0 +1,39 @@
+{
+  "order": 56,
+  "html_lang": "de",
+  "site_name": "LC Lab",
+  "home_title": "LC Lab | Einsteiger-Anleitungen zu I Ging, Tarot und englischem Wortschatz",
+  "home_description": "Anleitungen für Einsteiger von LC Lab: ein I-Ging-Hexagramm werfen, Tarotkarten und Legesysteme lernen und englische Vokabeln durch Zuhören lernen. Üben mit drei Android-Apps.",
+  "home_lead": "Ein Ein-Personen-App-Studio. Diese Anleitungen erklären die Grundlagen von I Ging, Tarot und englischem Wortschatz. Wenn du üben möchtest, probiere die passende App aus.",
+  "articles": "Anleitungen",
+  "download": "Kostenlos bei Google Play",
+  "download_cta": "Bereit zum Üben? {app} kannst du kostenlos herunterladen und nutzen",
+  "reflection_note": "Dieser Artikel dient der Selbstreflexion und Unterhaltung.",
+  "ngsl_note": "Quelle der NGSL: Browne, C., Culligan, B., & Phillips, J. (2013). The New General Service List. newgeneralservicelist.com, lizenziert unter CC BY-SA 4.0.",
+  "related": "Weitere Anleitungen",
+  "back_home": "Startseite",
+  "lang_name": "Deutsch",
+  "other_langs": "Weitere Sprachen",
+  "apps": {
+    "iching": {
+      "name": "Qiangua",
+      "sub": "I-Ging-Karten",
+      "pitch": "Karten zur Selbstreflexion auf Grundlage der 64 Hexagramme des I Ging, mit Münzmethode und Pflaumenblüten-Methode.",
+      "first_step": "Erster Schritt nach der Installation: Denk an eine Frage, tippe auf Befragen, um mit drei Münzen oder der Pflaumenblüten-Methode ein Hexagramm zu erhalten, und notiere deine Gedanken im Tagebuch."
+    },
+    "tarot": {
+      "name": "AuraSpica Tarot",
+      "sub": "Tarot · Lenormand · Runen",
+      "pitch": "Lerne Tarot, Lenormand und Runen, mit Lektionen für Einsteiger und einem Legetagebuch.",
+      "first_step": "Erster Schritt nach der Installation: Öffne die Tageskarte, zieh deine Karte, lies ihre Bedeutung und schreib eine Zeile ins Tagebuch. Starte den Einsteigerkurs, wenn du tiefer einsteigen willst."
+    },
+    "english": {
+      "name": "English Words Audio Cruise",
+      "sub": "Vokabeln durch Zuhören lernen",
+      "pitch": "Lerne die wichtigsten englischen Wörter durch Zuhören, auch bei gesperrtem Bildschirm.",
+      "first_step": "Erster Schritt nach der Installation: Wähle eine Wortstufe, drück auf Abspielen und sperr den Bildschirm. Die App liest weiter Wörter vor, während du pendelst oder im Haushalt beschäftigt bist."
+    }
+  },
+  "summary": "Das Wichtigste in Kürze",
+  "app_page": "Über die App und alle Anleitungen"
+}
