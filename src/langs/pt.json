@@ -15,6 +15,12 @@
   "lang_name": "Português",
   "other_langs": "Outros idiomas",
   "apps": {
+    "qimen": {
+      "name": "Bússola Qimen",
+      "sub": "Qi Men Dun Jia · Feng Shui",
+      "pitch": "Uma bússola feng shui que coloca o mapa de Qi Men Dun Jia (QMDJ) sobre as direções reais, com os Oito Portões, datas e horários favoráveis e almanaque chinês.",
+      "first_step": "Primeiro passo após instalar: permita a localização e o sensor de bússola, abra a bússola para ver para onde aponta cada um dos Oito Portões agora e confira os horários favoráveis de hoje."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "Cartas do I Ching",
