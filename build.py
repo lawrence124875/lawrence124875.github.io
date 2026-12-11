@@ -29,6 +29,8 @@ PLAY = {
     "english": "https://play.google.com/store/apps/details?id=tw.bcc.englishapp",
 }
 REFLECTION_APPS = {"iching", "tarot"}
+APP_CATEGORY = {"iching": "LifestyleApplication", "tarot": "LifestyleApplication", "english": "EducationalApplication"}
+PUBLISHER = {"@type": "Organization", "name": "LC Lab", "url": f"{BASE}/"}
 # Paths at the repo root that are not part of the published site.
 SKIP = {".git", ".github", "_site", "src", "build.py", "HANDOFF.md", "README.md", ".gitignore"}
 
@@ -86,7 +88,22 @@ def lang_switch(lang, variants):
     return f'<nav class="langs" aria-label="{esc(LANGS[lang]["other_langs"])}">{" · ".join(links)}</nav>' if links else ""
 
 
-def page(lang, title, description, canonical, variants, body):
+def app_ld(lang, app):
+    a = LANGS[lang]["apps"][app]
+    return {"@type": "MobileApplication", "name": f"{a['name']} ({a['sub']})", "description": a["pitch"],
+            "operatingSystem": "Android", "applicationCategory": APP_CATEGORY[app], "url": PLAY[app],
+            "installUrl": PLAY[app], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "publisher": PUBLISHER}
+
+
+def json_ld(data):
+    """Structured data for search engines and AI answer engines."""
+    text = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False, separators=(",", ":"))
+    text = text.replace("</", "<\\/")
+    return f'<script type="application/ld+json">{text}</script>'
+
+
+def page(lang, title, description, canonical, variants, body, ld=""):
     t = LANGS[lang]
     return f"""<!DOCTYPE html>
 <html lang="{t['html_lang']}" dir="{t.get('dir', 'ltr')}">
@@ -101,6 +118,7 @@ def page(lang, title, description, canonical, variants, body):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
+{ld}
 <style>{CSS}</style>
 </head>
 <body>
@@ -141,6 +159,7 @@ def build():
     arts = load_articles()
     md = markdown.Markdown(extensions=["tables", "sane_lists"])
     sitemap = []  # (loc, {lang: url})
+    llms = {}  # lang -> [(title, url, description)]
     by_lang_app = {}
     for (lang, app, slug), m in arts.items():
         by_lang_app.setdefault((lang, app), []).append((app, slug, m))
@@ -166,7 +185,16 @@ def build():
 """ + (f"<section><h2>{esc(t['related'])}</h2>{article_list(lang, related)}</section>" if related else "")
         out = OUT / lang / app / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(lang, m["title"], m["description"], variants[lang], variants, body), encoding="utf-8")
+        ld = json_ld({"@graph": [
+            {"@type": "Article", "headline": m["title"], "description": m["description"], "inLanguage": t["html_lang"],
+             "url": variants[lang], "mainEntityOfPage": variants[lang], "author": PUBLISHER, "publisher": PUBLISHER,
+             "about": app_ld(lang, app)},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": t["back_home"], "item": url(lang)},
+                {"@type": "ListItem", "position": 2, "name": t["apps"][app]["name"], "item": f"{url(lang)}#{app}"},
+                {"@type": "ListItem", "position": 3, "name": m["title"], "item": variants[lang]}]}]})
+        out.write_text(page(lang, m["title"], m["description"], variants[lang], variants, body, ld), encoding="utf-8")
+        llms.setdefault(lang, []).append((m["title"], variants[lang], m["description"]))
         sitemap.append((variants[lang], variants))
 
     for lang, t in LANGS.items():
@@ -184,7 +212,11 @@ def build():
         variants = {l: url(l) for l in LANGS}
         out = OUT / lang / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(lang, t["home_title"], t["home_description"], variants[lang], variants, body), encoding="utf-8")
+        ld = json_ld({"@graph": [
+            {"@type": "WebSite", "name": t["site_name"], "url": variants[lang], "inLanguage": t["html_lang"],
+             "description": t["home_description"], "publisher": PUBLISHER},
+            *(app_ld(lang, app) for app in APP_ORDER)]})
+        out.write_text(page(lang, t["home_title"], t["home_description"], variants[lang], variants, body, ld), encoding="utf-8")
         sitemap.append((variants[lang], variants))
 
     static = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*.html")
@@ -201,10 +233,27 @@ def build():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(entries) + "\n</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    write_llms(llms)
     (OUT / ".nojekyll").write_text("")
 
     counts = {l: sum(1 for k in arts if k[0] == l) for l in LANGS}
     print(f"Built {len(arts)} articles {counts}, {len(LANGS)} home pages, sitemap with {len(sitemap)} URLs")
+
+
+def write_llms(llms):
+    """llms.txt (llmstxt.org): a plain summary so AI assistants can cite the site and the apps."""
+    en = LANGS[DEFAULT_LANG]
+    lines = [f"# {en['site_name']}", "", f"> {en['home_description']}", "",
+             "Free Android apps by LC Lab. I Ching and tarot content is for self-reflection and entertainment.", "",
+             "## Apps"]
+    for app in APP_ORDER:
+        a = en["apps"][app]
+        lines.append(f"- [{a['name']} ({a['sub']})]({PLAY[app]}): {a['pitch']}")
+    for lang in [DEFAULT_LANG] + [l for l in LANGS if l != DEFAULT_LANG]:
+        if lang in llms:
+            lines += ["", f"## {LANGS[lang]['lang_name']} ({lang})"]
+            lines += [f"- [{title}]({u}): {d}" for title, u, d in llms[lang]]
+    (OUT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
