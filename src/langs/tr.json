@@ -1,0 +1,39 @@
+{
+  "order": 96,
+  "html_lang": "tr",
+  "site_name": "LC Lab",
+  "home_title": "LC Lab | I Ching, Tarot ve İngilizce Kelime için Başlangıç Rehberleri",
+  "home_description": "LC Lab'den yeni başlayanlar için rehberler: I Ching heksagramı nasıl açılır, tarot kartları ve açılımları nasıl öğrenilir, İngilizce kelimeler dinleyerek nasıl öğrenilir. Üç Android uygulamasıyla pratik yapın.",
+  "home_lead": "Tek kişilik bir uygulama stüdyosu. Bu rehberler I Ching, tarot ve İngilizce kelime öğreniminin temellerini anlatır. Pratik yapmak istediğinde ilgili uygulamayı dene.",
+  "articles": "Rehberler",
+  "download": "Google Play'de ücretsiz",
+  "download_cta": "Pratik yapmaya hazır mısın? {app} ücretsiz indirilir ve kullanılır",
+  "reflection_note": "Bu yazı öz yansıtma ve eğlence amaçlıdır.",
+  "ngsl_note": "NGSL kaynağı: Browne, C., Culligan, B., & Phillips, J. (2013). The New General Service List. newgeneralservicelist.com, CC BY-SA 4.0 lisansıyla.",
+  "related": "İlgili rehberler",
+  "back_home": "Ana sayfa",
+  "lang_name": "Türkçe",
+  "other_langs": "Diğer diller",
+  "apps": {
+    "iching": {
+      "name": "Qiangua",
+      "sub": "I Ching Kartları",
+      "pitch": "I Ching'in 64 heksagramına dayanan öz yansıtma kartları; üç para yöntemi ve Erik Çiçeği yöntemiyle.",
+      "first_step": "Kurduktan sonra ilk adım: Bir soru düşün, üç para ya da Erik Çiçeği yöntemiyle heksagram almak için Danış'a dokun, sonra düşüncelerini günlüğe yaz."
+    },
+    "tarot": {
+      "name": "AuraSpica Tarot",
+      "sub": "Tarot · Lenormand · Runlar",
+      "pitch": "Yeni başlayanlar için derslerle ve açılım günlüğüyle tarot, Lenormand ve runları öğren.",
+      "first_step": "Kurduktan sonra ilk adım: Günün Kartı'nı aç, kartını çek, anlamını oku ve günlüğe bir satır yaz. Daha derine inmek istediğinde başlangıç kursuna başla."
+    },
+    "english": {
+      "name": "English Words Audio Cruise",
+      "sub": "Dinleyerek kelime öğren",
+      "pitch": "Temel İngilizce kelimeleri ekran kilitliyken bile dinleyerek öğren.",
+      "first_step": "Kurduktan sonra ilk adım: Bir kelime seviyesi seç, oynat'a bas ve ekranı kilitle. Sen yoldayken ya da ev işi yaparken kelimeleri sesli okumaya devam eder."
+    }
+  },
+  "summary": "Özetle",
+  "app_page": "Uygulama hakkında ve tüm rehberler"
+}
