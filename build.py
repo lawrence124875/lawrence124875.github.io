@@ -22,14 +22,15 @@ SRC = ROOT / "src"
 OUT = ROOT / "_site"
 BASE = "https://lawrence124875.github.io"
 DEFAULT_LANG = "en"
-APP_ORDER = ["iching", "tarot", "english"]
+APP_ORDER = ["qimen", "iching", "tarot", "english"]
 PLAY = {
+    "qimen": "https://play.google.com/store/apps/details?id=com.lclab.qimen",
     "iching": "https://play.google.com/store/apps/details?id=com.lclab.qiangua",
     "tarot": "https://play.google.com/store/apps/details?id=com.lclab.tarot",
     "english": "https://play.google.com/store/apps/details?id=tw.bcc.englishapp",
 }
-REFLECTION_APPS = {"iching", "tarot"}
-APP_CATEGORY = {"iching": "LifestyleApplication", "tarot": "LifestyleApplication", "english": "EducationalApplication"}
+REFLECTION_APPS = {"qimen", "iching", "tarot"}
+APP_CATEGORY = {"qimen": "LifestyleApplication", "iching": "LifestyleApplication", "tarot": "LifestyleApplication", "english": "EducationalApplication"}
 PUBLISHER = {"@type": "Organization", "name": "LC Lab", "url": f"{BASE}/"}
 # Google Play store-page language (hl=) per site language.
 PLAY_HL = {"zh-TW": "zh-TW", "zh-CN": "zh-CN", "pt": "pt-BR"}
@@ -120,6 +121,8 @@ def json_ld(data):
 
 def page(lang, title, description, canonical, variants, body, ld="", og="home"):
     t = LANGS[lang]
+    if not (ROOT / "og" / f"{og}.png").exists():  # no preview image for this app yet
+        og = "home"
     return f"""<!DOCTYPE html>
 <html lang="{t['html_lang']}" dir="{t.get('dir', 'ltr')}">
 <head>
@@ -220,6 +223,8 @@ def build():
 
     for lang, t in LANGS.items():
         for app in APP_ORDER:
+            if app not in t["apps"]:  # app not yet introduced in this language
+                continue
             a = t["apps"][app]
             title = f"{a['name']}｜{a['sub']}" if lang.startswith("zh") or lang == "ja" else f"{a['name']} – {a['sub']}"
             note = f'<p class="note">{esc(t["reflection_note"])}</p>' if app in REFLECTION_APPS else ""
@@ -231,7 +236,7 @@ def build():
 <p>{esc(a['first_step'])}</p>
 <a class="btn" href="{play(app, lang)}" rel="noopener">{esc(t['download'])}</a>
 """ + (f"<section><h2>{esc(t['articles'])}</h2>{article_list(lang, items)}</section>" if items else "")
-            variants = {l: f"{url(l)}{app}/" for l in LANGS}
+            variants = {l: f"{url(l)}{app}/" for l in LANGS if app in LANGS[l]["apps"]}
             ld = json_ld({"@graph": [app_ld(lang, app), {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": t["back_home"], "item": url(lang)},
                 {"@type": "ListItem", "position": 2, "name": a["name"], "item": variants[lang]}]}]})
@@ -242,6 +247,8 @@ def build():
             llms.setdefault(lang, []).insert(0, (title, variants[lang], a["pitch"]))
         cards = []
         for app in APP_ORDER:
+            if app not in t["apps"]:  # app not yet introduced in this language
+                continue
             a = t["apps"][app]
             items = by_lang_app.get((lang, app), [])
             cards.append(f"""<section class="card" id="{app}">
@@ -257,7 +264,7 @@ def build():
         ld = json_ld({"@graph": [
             {"@type": "WebSite", "name": t["site_name"], "url": variants[lang], "inLanguage": t["html_lang"],
              "description": t["home_description"], "publisher": PUBLISHER},
-            *(app_ld(lang, app) for app in APP_ORDER)]})
+            *(app_ld(lang, app) for app in APP_ORDER if app in t["apps"])]})
         out.write_text(page(lang, t["home_title"], t["home_description"], variants[lang], variants, body, ld), encoding="utf-8")
         sitemap.append((variants[lang], variants))
 
@@ -289,6 +296,8 @@ def write_llms(llms):
              "Free Android apps by LC Lab. I Ching and tarot content is for self-reflection and entertainment.", "",
              "## Apps"]
     for app in APP_ORDER:
+        if app not in en["apps"]:
+            continue
         a = en["apps"][app]
         lines.append(f"- [{a['name']} ({a['sub']})]({PLAY[app]}): {a['pitch']}")
     for lang in [DEFAULT_LANG] + [l for l in LANGS if l != DEFAULT_LANG]:

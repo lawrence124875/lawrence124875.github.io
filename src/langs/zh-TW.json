@@ -2,9 +2,9 @@
   "order": 10,
   "html_lang": "zh-Hant-TW",
   "site_name": "LC Lab",
-  "home_title": "LC Lab｜易經、塔羅與英文單字的入門教學",
-  "home_description": "LC Lab 的教學文章：易經起卦方法、塔羅記牌與牌陣、用聽的背英文單字。搭配謙卦、光穗塔羅、智慧聽覺巡航三個 Android App 實際練習。",
-  "home_lead": "一個人的小型 App 工作室。這裡整理易經、塔羅和英文單字的入門觀念與方法，想實際練習時，可以用對應的 App。",
+  "home_title": "LC Lab｜奇門遁甲、易經、塔羅與英文單字的入門教學",
+  "home_description": "LC Lab 的教學文章：奇門遁甲八門與擇時、易經起卦方法、塔羅記牌與牌陣、用聽的背英文單字。搭配奇門羅盤、謙卦、光穗塔羅、智慧聽覺巡航四個 Android App 實際練習。",
+  "home_lead": "一個人的小型 App 工作室。這裡整理奇門遁甲、易經、塔羅和英文單字的入門觀念與方法，想實際練習時，可以用對應的 App。",
   "articles": "教學文章",
   "download": "在 Google Play 免費下載",
   "download_cta": "想實際練習？{app} 免費下載使用",
@@ -15,6 +15,12 @@
   "lang_name": "繁體中文",
   "other_langs": "其他語言",
   "apps": {
+    "qimen": {
+      "name": "奇門羅盤",
+      "sub": "Qimen Compass · 奇門遁甲排盤",
+      "pitch": "把奇門遁甲時家轉盤疊在真實方位上的羅盤工具，可看八門方位、擇日擇時與黃曆。",
+      "first_step": "下載後第一步：允許定位與方位感測，打開羅盤看此刻八門落在哪個方向，再查今天適合出門或辦事的時段。"
+    },
     "iching": {
       "name": "謙卦",
       "sub": "Qiangua · 易經卦卡",
