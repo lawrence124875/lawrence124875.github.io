@@ -18,17 +18,22 @@
     "iching": {
       "name": "Qiangua",
       "sub": "Cartas do I Ching",
-      "pitch": "Cartas de autorreflexão baseadas nos 64 hexagramas do I Ching, com método das moedas e Flor de Ameixeira."
+      "pitch": "Cartas de autorreflexão baseadas nos 64 hexagramas do I Ching, com método das moedas e Flor de Ameixeira.",
+      "first_step": "Primeiro passo após instalar: pense em uma pergunta, toque em Consultar para tirar um hexagrama com três moedas ou Flor de Ameixeira e anote suas ideias no diário."
     },
     "tarot": {
       "name": "AuraSpica Tarot",
       "sub": "Tarô · Lenormand · Runas",
-      "pitch": "Aprenda tarô, baralho cigano (Lenormand) e runas, com aulas para iniciantes e diário de tiragens."
+      "pitch": "Aprenda tarô, baralho cigano (Lenormand) e runas, com aulas para iniciantes e diário de tiragens.",
+      "first_step": "Primeiro passo após instalar: abra Carta do dia, tire sua carta, leia o significado e escreva uma linha no diário. Comece o curso para iniciantes quando quiser se aprofundar."
     },
     "english": {
       "name": "English Words Audio Cruise",
       "sub": "Aprenda palavras ouvindo",
-      "pitch": "Aprenda as palavras essenciais do inglês ouvindo, mesmo com a tela bloqueada."
+      "pitch": "Aprenda as palavras essenciais do inglês ouvindo, mesmo com a tela bloqueada.",
+      "first_step": "Primeiro passo após instalar: escolha um nível de palavras, toque em reproduzir e bloqueie a tela. A leitura continua enquanto você se desloca ou faz tarefas."
     }
-  }
+  },
+  "summary": "Resumo",
+  "app_page": "O app e todos os guias"
 }

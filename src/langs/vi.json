@@ -18,17 +18,22 @@
     "iching": {
       "name": "Qiangua",
       "sub": "Thẻ Kinh Dịch",
-      "pitch": "Bộ thẻ tự chiêm nghiệm dựa trên 64 quẻ Kinh Dịch, gieo quẻ bằng đồng xu hoặc Mai Hoa Dịch Số."
+      "pitch": "Bộ thẻ tự chiêm nghiệm dựa trên 64 quẻ Kinh Dịch, gieo quẻ bằng đồng xu hoặc Mai Hoa Dịch Số.",
+      "first_step": "Bước đầu sau khi cài: nghĩ một câu hỏi, chạm Gieo quẻ để lấy quẻ bằng ba đồng xu hoặc Mai Hoa, rồi ghi cảm nhận vào nhật ký."
     },
     "tarot": {
       "name": "AuraSpica Tarot",
       "sub": "Tarot · Lenormand · Rune",
-      "pitch": "Học Tarot, Lenormand và Rune, có bài học cho người mới và nhật ký trải bài."
+      "pitch": "Học Tarot, Lenormand và Rune, có bài học cho người mới và nhật ký trải bài.",
+      "first_step": "Bước đầu sau khi cài: mở Lá bài hôm nay, rút một lá, đọc ý nghĩa và viết một dòng nhật ký. Muốn học bài bản thì bắt đầu khóa nhập môn."
     },
     "english": {
       "name": "English Words Audio Cruise",
       "sub": "Học từ vựng bằng cách nghe",
-      "pitch": "Học từ vựng tiếng Anh cốt lõi bằng cách nghe, kể cả khi khóa màn hình."
+      "pitch": "Học từ vựng tiếng Anh cốt lõi bằng cách nghe, kể cả khi khóa màn hình.",
+      "first_step": "Bước đầu sau khi cài: chọn cấp độ từ vựng, nhấn phát rồi khóa màn hình. Ứng dụng vẫn đọc to khi bạn đi lại hay làm việc nhà."
     }
-  }
+  },
+  "summary": "Tóm tắt",
+  "app_page": "Giới thiệu ứng dụng và mọi bài hướng dẫn"
 }
