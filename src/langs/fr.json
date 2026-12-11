@@ -1,0 +1,39 @@
+{
+  "order": 52,
+  "html_lang": "fr",
+  "site_name": "LC Lab",
+  "home_title": "LC Lab | Guides pour débuter le Yi King, le tarot et le vocabulaire anglais",
+  "home_description": "Guides simples de LC Lab : comment tirer un hexagramme du Yi King, apprendre les cartes et les tirages du tarot, et retenir le vocabulaire anglais à l'écoute. Entraînez-vous avec trois applis Android.",
+  "home_lead": "Un petit studio d'applis tenu par une seule personne. Ces guides expliquent les bases du Yi King, du tarot et du vocabulaire anglais. Quand vous voulez pratiquer, essayez l'appli correspondante.",
+  "articles": "Guides",
+  "download": "Gratuit sur Google Play",
+  "download_cta": "Envie de pratiquer ? {app} se télécharge et s'utilise gratuitement",
+  "reflection_note": "Cet article est proposé à des fins de réflexion personnelle et de divertissement.",
+  "ngsl_note": "Source de la NGSL : Browne, C., Culligan, B., & Phillips, J. (2013). The New General Service List. newgeneralservicelist.com, sous licence CC BY-SA 4.0.",
+  "related": "À lire aussi",
+  "back_home": "Accueil",
+  "lang_name": "Français",
+  "other_langs": "Autres langues",
+  "apps": {
+    "iching": {
+      "name": "Qiangua",
+      "sub": "Cartes du Yi King",
+      "pitch": "Des cartes de réflexion personnelle basées sur les 64 hexagrammes du Yi King, avec tirage aux pièces et méthode Fleur de prunier.",
+      "first_step": "Première étape après l'installation : pensez à une question, touchez Tirer pour obtenir un hexagramme avec trois pièces ou la Fleur de prunier, puis notez vos réflexions dans le journal."
+    },
+    "tarot": {
+      "name": "AuraSpica Tarot",
+      "sub": "Tarot · Lenormand · Runes",
+      "pitch": "Apprenez le tarot, le Lenormand et les runes, avec des leçons pour débutants et un journal de tirages.",
+      "first_step": "Première étape après l'installation : ouvrez la Carte du jour, tirez votre carte, lisez sa signification et écrivez une ligne dans votre journal. Lancez le cours débutant quand vous voulez aller plus loin."
+    },
+    "english": {
+      "name": "English Words Audio Cruise",
+      "sub": "Apprendre l'anglais à l'écoute",
+      "pitch": "Apprenez les mots anglais essentiels à l'écoute, même écran verrouillé.",
+      "first_step": "Première étape après l'installation : choisissez un niveau, appuyez sur lecture et verrouillez l'écran. L'appli continue de lire les mots pendant vos trajets ou vos tâches ménagères."
+    }
+  },
+  "summary": "L'essentiel",
+  "app_page": "L'appli et tous les guides"
+}
