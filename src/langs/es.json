@@ -15,6 +15,12 @@
   "lang_name": "Español",
   "other_langs": "Otros idiomas",
   "apps": {
+    "qimen": {
+      "name": "Brújula Qimen",
+      "sub": "Qi Men Dun Jia · Feng Shui",
+      "pitch": "Una brújula feng shui que coloca la carta de Qi Men Dun Jia (QMDJ) sobre las direcciones reales, con las Ocho Puertas, fechas y horas propicias y almanaque chino.",
+      "first_step": "Primer paso tras instalar: permite la ubicación y el sensor de brújula, abre la brújula para ver hacia dónde apunta cada una de las Ocho Puertas ahora y revisa las horas propicias de hoy."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "Cartas del I Ching",
