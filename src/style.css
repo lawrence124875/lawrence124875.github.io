@@ -18,6 +18,7 @@ td:first-child,th:first-child{white-space:nowrap}
 .crumb{font-size:.88em;color:var(--muted);margin:0}
 .note{font-size:.88em;color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:10px}
 .lead{color:var(--muted)}
+.summary{background:var(--card);border-inline-start:4px solid var(--line);padding:12px 14px;border-radius:8px}
 .card,.cta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
 .card h2{margin-top:0}
 .sub{font-size:.75em;color:var(--muted);font-weight:400}

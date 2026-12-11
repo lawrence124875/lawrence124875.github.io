@@ -13,6 +13,9 @@
   - 奇門、塔羅、易經文章自動加「供自我反思與娛樂」；內文出現 NGSL 時自動加出處
   - 文末下載按鈕與延伸閱讀自動產生
 - `src/style.css`：共用樣式，內嵌進每頁，不放追蹤碼
+- `tools/og.py`：產生 `og/` 分享預覽圖（不複製進 `_site`，`og/` 會）
+- 每頁自動加 JSON-LD 結構化資料（文章：Article＋BreadcrumbList；首頁：WebSite＋3 個 MobileApplication），並產生 `llms.txt` 供 AI 搜尋引用（GEO）
+- 每語每 App 一個落地頁 `/<語言>/<app>/`（介紹、下載後第一步、全部文章）；文章開頭用 description 自動產生「重點」摘要框（GEO 用的直接答案），下載框附 `first_step`。新語言要在 `src/langs/<語言>.json` 補 `summary`、`app_page`、`apps.*.first_step`
 - `.github/workflows/site.yml`：PR 只建置並檢查 title、description、canonical、hreflang、sitemap；推到 main 後部署 Pages
 
 ## 原則
@@ -22,7 +25,7 @@
 
 ## 進度
 - 謙卦、光穗塔羅、智慧聽覺巡航：11 語 × 19 篇已上線
-- 奇門羅盤（com.lclab.qimen）：zh-TW 5 篇（新手入門、八門、排盤、吉方位、擇時）在 PR「Add Qimen Compass」。**App 正式版上架後才合併**（封閉測試期間 Play 連結對一般人無效）
+- 奇門羅盤（com.lclab.qimen）：zh-TW 5 篇（新手入門、八門、排盤、吉方位、擇時）已上線（App 2026-12 上正式版）
 
 ## 待做
 - 奇門文章其餘 10 語：每語一個 PR，同時在該語 `src/langs/<語言>.json` 的 `apps` 加 `qimen`（名稱用 qimen-compass `store/listing.json` 的標題）。術語寫法照 qimen-compass `tools/l10n/glossary.json`（中文＋拼音＋意譯）；關鍵字參考 qimen-content `store/ASO.md`；不寫「占卜、算命」
@@ -32,5 +35,11 @@
 - Search Console 有數據後，依各國曝光補文章或調整標題
 
 ## 使用者手動事項
-- 奇門羅盤正式版上架後，合併奇門文章 PR，並在 Search Console 重新提交 sitemap
+- Search Console 重新提交 sitemap（奇門文章與 App 落地頁已上線）
 - Search Console「成效」報表的各國曝光，作為後續語言優先順序的參考
+- 已上線：11 語 × 19 篇，推到 main 後由 Actions 部署 Pages
+- Search Console 已驗證並提交 sitemap；Bing 從 Search Console 匯入；Naver 已驗證。驗證 meta 放在根目錄 `index.html` 的 head
+- 分享預覽圖：`og/<home|iching|tarot|english>.png`（1200×630，英文字，各語言共用），由 `python tools/og.py` 產生；`build.py` 依文章分類自動帶 og:image 與 twitter:card，語言首頁用 home
+
+## 後續可做
+- 約 4–6 週後看 Search Console「成效」報表，依各國曝光補文章或調整標題，並作為語言優先順序參考

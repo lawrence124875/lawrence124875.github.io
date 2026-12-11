@@ -18,17 +18,22 @@
     "iching": {
       "name": "Qiangua",
       "sub": "Kartu I Ching",
-      "pitch": "Kartu refleksi diri berdasarkan 64 heksagram I Ching, dengan metode koin dan Bunga Plum."
+      "pitch": "Kartu refleksi diri berdasarkan 64 heksagram I Ching, dengan metode koin dan Bunga Plum.",
+      "first_step": "Langkah pertama setelah memasang: pikirkan satu pertanyaan, ketuk Lempar untuk mendapat heksagram dengan tiga koin atau Bunga Plum, lalu catat pikiranmu di jurnal."
     },
     "tarot": {
       "name": "AuraSpica Tarot",
       "sub": "Tarot · Lenormand · Rune",
-      "pitch": "Belajar tarot, Lenormand, dan rune, lengkap dengan pelajaran pemula dan jurnal bacaan."
+      "pitch": "Belajar tarot, Lenormand, dan rune, lengkap dengan pelajaran pemula dan jurnal bacaan.",
+      "first_step": "Langkah pertama setelah memasang: buka Kartu Harian, tarik kartu hari ini, baca maknanya, lalu tulis satu baris di jurnal. Mulai kursus pemula saat ingin belajar lebih dalam."
     },
     "english": {
       "name": "English Words Audio Cruise",
       "sub": "Hafal kosakata lewat mendengar",
-      "pitch": "Hafalkan kosakata inti bahasa Inggris lewat mendengar, bahkan saat layar terkunci."
+      "pitch": "Hafalkan kosakata inti bahasa Inggris lewat mendengar, bahkan saat layar terkunci.",
+      "first_step": "Langkah pertama setelah memasang: pilih level kata, tekan putar, lalu kunci layar. Kata-kata tetap dibacakan saat kamu di perjalanan atau mengerjakan pekerjaan rumah."
     }
-  }
+  },
+  "summary": "Intinya",
+  "app_page": "Tentang aplikasi dan semua panduan"
 }
