@@ -153,6 +153,7 @@ def cta(lang, app):
     return f"""<aside class="cta">
 <p class="cta-title">{esc(t['download_cta'].format(app=a['name']))}</p>
 <p>{esc(a['pitch'])}</p>
+<p>{esc(a['first_step'])}</p>
 <a class="btn" href="{play(app, lang)}" rel="noopener">{esc(t['download'])}</a>
 </aside>"""
 
@@ -190,8 +191,9 @@ def build():
         source_note = f'<p class="note">{esc(t["ngsl_note"])}</p>' if "NGSL" in m["body"] else ""
         related = [x for x in by_lang_app[(lang, app)] if x[1] != slug]
         body = f"""<article>
-<p class="crumb"><a href="/{lang}/">{esc(t['back_home'])}</a> {'‹' if t.get('dir') == 'rtl' else '›'} {esc(t['apps'][app]['name'])}</p>
+<p class="crumb"><a href="/{lang}/">{esc(t['back_home'])}</a> {'‹' if t.get('dir') == 'rtl' else '›'} <a href="/{lang}/{app}/">{esc(t['apps'][app]['name'])}</a></p>
 <h1>{esc(m['title'])}</h1>
+<p class="summary"><strong>{esc(t['summary'])}{'：' if lang.startswith(('zh', 'ja')) else ':'}</strong> {esc(m['description'])}</p>
 {top_note}
 {content}
 {source_note}
@@ -206,19 +208,40 @@ def build():
              "about": app_ld(lang, app)},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": t["back_home"], "item": url(lang)},
-                {"@type": "ListItem", "position": 2, "name": t["apps"][app]["name"], "item": f"{url(lang)}#{app}"},
+                {"@type": "ListItem", "position": 2, "name": t["apps"][app]["name"], "item": f"{url(lang)}{app}/"},
                 {"@type": "ListItem", "position": 3, "name": m["title"], "item": variants[lang]}]}]})
         out.write_text(page(lang, m["title"], m["description"], variants[lang], variants, body, ld), encoding="utf-8")
         llms.setdefault(lang, []).append((m["title"], variants[lang], m["description"]))
         sitemap.append((variants[lang], variants))
 
     for lang, t in LANGS.items():
+        for app in APP_ORDER:
+            a = t["apps"][app]
+            title = f"{a['name']}｜{a['sub']}" if lang.startswith("zh") or lang == "ja" else f"{a['name']} – {a['sub']}"
+            note = f'<p class="note">{esc(t["reflection_note"])}</p>' if app in REFLECTION_APPS else ""
+            items = by_lang_app.get((lang, app), [])
+            body = f"""<p class="crumb"><a href="/{lang}/">{esc(t['back_home'])}</a></p>
+<h1>{esc(a['name'])} <span class="sub">{esc(a['sub'])}</span></h1>
+<p class="lead">{esc(a['pitch'])}</p>
+{note}
+<p>{esc(a['first_step'])}</p>
+<a class="btn" href="{play(app, lang)}" rel="noopener">{esc(t['download'])}</a>
+""" + (f"<section><h2>{esc(t['articles'])}</h2>{article_list(lang, items)}</section>" if items else "")
+            variants = {l: f"{url(l)}{app}/" for l in LANGS}
+            ld = json_ld({"@graph": [app_ld(lang, app), {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": t["back_home"], "item": url(lang)},
+                {"@type": "ListItem", "position": 2, "name": a["name"], "item": variants[lang]}]}]})
+            out = OUT / lang / app / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page(lang, title, a["pitch"], variants[lang], variants, body, ld), encoding="utf-8")
+            sitemap.append((variants[lang], variants))
+            llms.setdefault(lang, []).insert(0, (title, variants[lang], a["pitch"]))
         cards = []
         for app in APP_ORDER:
             a = t["apps"][app]
             items = by_lang_app.get((lang, app), [])
             cards.append(f"""<section class="card" id="{app}">
-<h2>{esc(a['name'])} <span class="sub">{esc(a['sub'])}</span></h2>
+<h2><a href="/{lang}/{app}/">{esc(a['name'])}</a> <span class="sub">{esc(a['sub'])}</span></h2>
 <p>{esc(a['pitch'])}</p>
 {article_list(lang, items) if items else ''}
 <a class="btn" href="{play(app, lang)}" rel="noopener">{esc(t['download'])}</a>

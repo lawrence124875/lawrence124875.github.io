@@ -18,17 +18,22 @@
     "iching": {
       "name": "Qiangua",
       "sub": "I Ching Cards",
-      "pitch": "Self-reflection cards based on the 64 hexagrams of the I Ching, with coin and Plum Blossom casting."
+      "pitch": "Self-reflection cards based on the 64 hexagrams of the I Ching, with coin and Plum Blossom casting.",
+      "first_step": "First step after installing: think of one question, tap Cast to draw a hexagram with three coins or Plum Blossom, then note your thoughts in the journal."
     },
     "tarot": {
       "name": "AuraSpica Tarot",
       "sub": "Tarot · Lenormand · Runes",
-      "pitch": "Learn tarot, Lenormand and runes, with beginner lessons and a reading journal."
+      "pitch": "Learn tarot, Lenormand and runes, with beginner lessons and a reading journal.",
+      "first_step": "First step after installing: open Daily Card, draw todays card, read its meaning and write one line in your journal. Start the beginner course when you want to go deeper."
     },
     "english": {
       "name": "English Words Audio Cruise",
       "sub": "Learn words by listening",
-      "pitch": "Learn core English words by listening, even with your screen locked."
+      "pitch": "Learn core English words by listening, even with your screen locked.",
+      "first_step": "First step after installing: pick a word level, press play and lock your screen. It keeps reading words aloud while you commute or do chores."
     }
-  }
+  },
+  "summary": "Key takeaway",
+  "app_page": "About the app and all guides"
 }
