@@ -13,6 +13,7 @@
   - 文末下載按鈕與延伸閱讀自動產生
 - `src/style.css`：共用樣式，內嵌進每頁，不放追蹤碼
 - `tools/og.py`：產生 `og/` 分享預覽圖（不複製進 `_site`，`og/` 會）
+- 每頁自動加 JSON-LD 結構化資料（文章：Article＋BreadcrumbList；首頁：WebSite＋3 個 MobileApplication），並產生 `llms.txt` 供 AI 搜尋引用（GEO）
 - `.github/workflows/site.yml`：PR 只建置並檢查 title、description、canonical、hreflang、sitemap；推到 main 後部署 Pages
 
 ## 原則
