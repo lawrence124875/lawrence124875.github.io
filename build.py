@@ -38,7 +38,7 @@ PLAY_HL = {"zh-TW": "zh-TW", "zh-CN": "zh-CN", "pt": "pt-BR"}
 def play(app, lang):
     return f"{PLAY[app]}&hl={PLAY_HL.get(lang, lang)}"
 # Paths at the repo root that are not part of the published site.
-SKIP = {".git", ".github", "_site", "src", "build.py", "HANDOFF.md", "README.md", ".gitignore"}
+SKIP = {".git", ".github", "_site", "src", "tools", "build.py", "HANDOFF.md", "README.md", ".gitignore"}
 
 LANGS = dict(sorted(
     ((p.stem, json.loads(p.read_text(encoding="utf-8"))) for p in (SRC / "langs").glob("*.json")),
@@ -118,7 +118,7 @@ def json_ld(data):
     return f'<script type="application/ld+json">{text}</script>'
 
 
-def page(lang, title, description, canonical, variants, body, ld=""):
+def page(lang, title, description, canonical, variants, body, ld="", og="home"):
     t = LANGS[lang]
     return f"""<!DOCTYPE html>
 <html lang="{t['html_lang']}" dir="{t.get('dir', 'ltr')}">
@@ -133,6 +133,10 @@ def page(lang, title, description, canonical, variants, body, ld=""):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{BASE}/og/{og}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 {ld}
 <style>{CSS}</style>
 </head>
@@ -210,7 +214,7 @@ def build():
                 {"@type": "ListItem", "position": 1, "name": t["back_home"], "item": url(lang)},
                 {"@type": "ListItem", "position": 2, "name": t["apps"][app]["name"], "item": f"{url(lang)}{app}/"},
                 {"@type": "ListItem", "position": 3, "name": m["title"], "item": variants[lang]}]}]})
-        out.write_text(page(lang, m["title"], m["description"], variants[lang], variants, body, ld), encoding="utf-8")
+        out.write_text(page(lang, m["title"], m["description"], variants[lang], variants, body, ld, app), encoding="utf-8")
         llms.setdefault(lang, []).append((m["title"], variants[lang], m["description"]))
         sitemap.append((variants[lang], variants))
 
