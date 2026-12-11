@@ -16,6 +16,7 @@
 - `tools/og.py`：產生 `og/` 分享預覽圖（不複製進 `_site`，`og/` 會）
 - 每頁自動加 JSON-LD 結構化資料（文章：Article＋BreadcrumbList；首頁：WebSite＋3 個 MobileApplication），並產生 `llms.txt` 供 AI 搜尋引用（GEO）
 - 每語每 App 一個落地頁 `/<語言>/<app>/`（介紹、下載後第一步、全部文章）；文章開頭用 description 自動產生「重點」摘要框（GEO 用的直接答案），下載框附 `first_step`。新語言要在 `src/langs/<語言>.json` 補 `summary`、`app_page`、`apps.*.first_step`
+- 下載連結自動帶安裝來源（Play Console「使用者取得」報表可看）：utm_source=lclab_site、utm_medium=home／landing／article、utm_campaign=語言、utm_content=文章 slug
 - `.github/workflows/site.yml`：PR 只建置並檢查 title、description、canonical、hreflang、sitemap；推到 main 後部署 Pages
 
 ## 原則

@@ -36,8 +36,14 @@ PUBLISHER = {"@type": "Organization", "name": "LC Lab", "url": f"{BASE}/"}
 PLAY_HL = {"zh-TW": "zh-TW", "zh-CN": "zh-CN", "pt": "pt-BR"}
 
 
-def play(app, lang):
-    return f"{PLAY[app]}&hl={PLAY_HL.get(lang, lang)}"
+def play(app, lang, medium="home", content=""):
+    """Store link with page language and an install referrer (UTM), so Play Console
+    acquisition reports show which page and language each install came from.
+    utm_campaign = language, utm_medium = home | landing | article, utm_content = article slug."""
+    utm = f"utm_source%3Dlclab_site%26utm_medium%3D{medium}%26utm_campaign%3D{lang}"
+    if content:
+        utm += f"%26utm_content%3D{content}"
+    return f"{PLAY[app]}&hl={PLAY_HL.get(lang, lang)}&referrer={utm}"
 # Paths at the repo root that are not part of the published site.
 SKIP = {".git", ".github", "_site", "src", "tools", "build.py", "HANDOFF.md", "README.md", ".gitignore"}
 
@@ -154,14 +160,14 @@ def page(lang, title, description, canonical, variants, body, ld="", og="home"):
 """
 
 
-def cta(lang, app):
+def cta(lang, app, slug=""):
     t = LANGS[lang]
     a = t["apps"][app]
     return f"""<aside class="cta">
 <p class="cta-title">{esc(t['download_cta'].format(app=a['name']))}</p>
 <p>{esc(a['pitch'])}</p>
 <p>{esc(a['first_step'])}</p>
-<a class="btn" href="{play(app, lang)}" rel="noopener">{esc(t['download'])}</a>
+<a class="btn" href="{play(app, lang, "article", slug)}" rel="noopener">{esc(t['download'])}</a>
 </aside>"""
 
 
@@ -204,7 +210,7 @@ def build():
 {top_note}
 {content}
 {source_note}
-{"".join(cta(lang, a) for a in (m["apps"] or [app]))}
+{"".join(cta(lang, a, slug) for a in (m["apps"] or [app]))}
 </article>
 """ + (f"<section><h2>{esc(t['related'])}</h2>{article_list(lang, related)}</section>" if related else "")
         out = OUT / lang / app / slug / "index.html"
@@ -234,7 +240,7 @@ def build():
 <p class="lead">{esc(a['pitch'])}</p>
 {note}
 <p>{esc(a['first_step'])}</p>
-<a class="btn" href="{play(app, lang)}" rel="noopener">{esc(t['download'])}</a>
+<a class="btn" href="{play(app, lang, "landing")}" rel="noopener">{esc(t['download'])}</a>
 """ + (f"<section><h2>{esc(t['articles'])}</h2>{article_list(lang, items)}</section>" if items else "")
             variants = {l: f"{url(l)}{app}/" for l in LANGS if app in LANGS[l]["apps"]}
             ld = json_ld({"@graph": [app_ld(lang, app), {"@type": "BreadcrumbList", "itemListElement": [
