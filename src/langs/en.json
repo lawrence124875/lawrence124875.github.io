@@ -15,6 +15,12 @@
   "lang_name": "English",
   "other_langs": "Other languages",
   "apps": {
+    "qimen": {
+      "name": "Qimen Compass",
+      "sub": "Qi Men Dun Jia · Feng Shui",
+      "pitch": "A feng shui compass that lays a Qi Men Dun Jia (QMDJ) chart over real directions, with the Eight Gates, auspicious dates and times, and a Chinese almanac.",
+      "first_step": "First step after installing: allow location and the compass sensor, open the compass to see which direction each of the Eight Gates points to right now, then check today's favorable hours."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "I Ching Cards",
