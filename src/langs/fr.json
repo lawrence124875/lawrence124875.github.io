@@ -15,6 +15,12 @@
   "lang_name": "Français",
   "other_langs": "Autres langues",
   "apps": {
+    "qimen": {
+      "name": "Boussole Qimen",
+      "sub": "Qi Men Dun Jia · Feng Shui",
+      "pitch": "Une boussole feng shui qui superpose la carte Qi Men Dun Jia (QMDJ) aux directions réelles, avec les Huit Portes, les dates et heures fastes et l'almanach chinois.",
+      "first_step": "Première étape après l'installation : autorisez la localisation et le capteur de boussole, ouvrez la boussole pour voir où pointe chacune des Huit Portes en ce moment, puis consultez les heures favorables du jour."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "Cartes du Yi King",
