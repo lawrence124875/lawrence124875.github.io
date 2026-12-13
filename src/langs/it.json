@@ -15,6 +15,12 @@
   "lang_name": "Italiano",
   "other_langs": "Altre lingue",
   "apps": {
+    "qimen": {
+      "name": "Bussola Qimen",
+      "sub": "Qi Men Dun Jia · Feng Shui",
+      "pitch": "Una bussola feng shui che sovrappone la carta Qi Men Dun Jia (QMDJ) alle direzioni reali, con le Otto Porte, date e ore propizie e almanacco cinese.",
+      "first_step": "Primo passo dopo l'installazione: consenti la posizione e il sensore della bussola, apri la bussola per vedere dove punta ora ciascuna delle Otto Porte, poi controlla le ore favorevoli di oggi."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "Carte dell'I Ching",
