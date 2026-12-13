@@ -26,11 +26,11 @@
 
 ## 進度
 - 謙卦、光穗塔羅、智慧聽覺巡航：16 語 × 19 篇已上線（2026-12-11 加法 fr、義 it；2026-12-13 加德 de、土 tr、波 pl）
-- 奇門羅盤（com.lclab.qimen）：zh-TW 5 篇（新手入門、八門、排盤、吉方位、擇時）已上線（App 2026-12 上正式版）
+- 奇門羅盤（com.lclab.qimen）：16 語 × 7 篇已上線（新手入門、八門、排盤、吉方位、擇時、值符值使、轉盤飛盤；2026-12-13 補齊 15 語）
 
 ## 待做
-- 奇門文章其餘 10 語：每語一個 PR，同時在該語 `src/langs/<語言>.json` 的 `apps` 加 `qimen`（名稱用 qimen-compass `store/listing.json` 的標題）。術語寫法照 qimen-compass `tools/l10n/glossary.json`（中文＋拼音＋意譯）；關鍵字參考 qimen-content `store/ASO.md`；不寫「占卜、算命」
-- 奇門文章不得引用 App 內判讀文句（qimen-content）
+- 目前無。新增奇門文章時：16 語同 slug；術語照 qimen-compass `tools/l10n/glossary.json`；不寫「占卜、算命」；不引用 App 內判讀文句（qimen-content）
+- th、ar 奇門文章建議日後請母語者校閱
 
 ## 後續可做
 - Search Console 有數據後，依各國曝光補文章或調整標題
