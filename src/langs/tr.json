@@ -15,6 +15,12 @@
   "lang_name": "Türkçe",
   "other_langs": "Diğer diller",
   "apps": {
+    "qimen": {
+      "name": "Qimen Pusulası",
+      "sub": "Qi Men Dun Jia · Feng Shui",
+      "pitch": "Qi Men Dun Jia (QMDJ) haritasını gerçek yönlerin üzerine yerleştiren feng shui pusulası; Sekiz Kapı, uğurlu gün ve saatler ve Çin almanağı içerir.",
+      "first_step": "Kurulumdan sonra ilk adım: konum ve pusula sensörüne izin verin, pusulayı açıp Sekiz Kapı'nın şu an hangi yönde olduğuna bakın, ardından bugünün uygun saatlerini kontrol edin."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "I Ching Kartları",
