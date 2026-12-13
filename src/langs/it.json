@@ -1,0 +1,39 @@
+{
+  "order": 54,
+  "html_lang": "it",
+  "site_name": "LC Lab",
+  "home_title": "LC Lab | Guide per principianti su I Ching, tarocchi e vocabolario inglese",
+  "home_description": "Guide semplici di LC Lab: come consultare l'I Ching, come imparare le carte e le stese dei tarocchi e come memorizzare parole inglesi ascoltando. Esercitati con tre app Android.",
+  "home_lead": "Un piccolo studio di app gestito da una sola persona. Queste guide spiegano le basi dell'I Ching, dei tarocchi e del vocabolario inglese. Quando vuoi metterti alla prova, prova l'app corrispondente.",
+  "articles": "Guide",
+  "download": "Gratis su Google Play",
+  "download_cta": "Vuoi esercitarti? {app} si scarica e si usa gratis",
+  "reflection_note": "Questo articolo ha scopi di riflessione personale e intrattenimento.",
+  "ngsl_note": "Fonte della NGSL: Browne, C., Culligan, B., & Phillips, J. (2013). The New General Service List. newgeneralservicelist.com, con licenza CC BY-SA 4.0.",
+  "related": "Leggi anche",
+  "back_home": "Home",
+  "lang_name": "Italiano",
+  "other_langs": "Altre lingue",
+  "apps": {
+    "iching": {
+      "name": "Qiangua",
+      "sub": "Carte dell'I Ching",
+      "pitch": "Carte di riflessione personale basate sui 64 esagrammi dell'I Ching, con lancio delle monete e metodo Fiore di pruno.",
+      "first_step": "Primo passo dopo l'installazione: pensa a una domanda, tocca Consulta per ottenere un esagramma con tre monete o con il Fiore di pruno, poi annota le tue riflessioni nel diario."
+    },
+    "tarot": {
+      "name": "AuraSpica Tarot",
+      "sub": "Tarocchi · Lenormand · Rune",
+      "pitch": "Impara tarocchi, Lenormand e rune, con lezioni per principianti e un diario delle letture.",
+      "first_step": "Primo passo dopo l'installazione: apri la Carta del giorno, pesca la carta di oggi, leggine il significato e scrivi una riga nel diario. Avvia il corso base quando vuoi approfondire."
+    },
+    "english": {
+      "name": "English Words Audio Cruise",
+      "sub": "Impara l'inglese ascoltando",
+      "pitch": "Impara le parole inglesi fondamentali ascoltando, anche a schermo bloccato.",
+      "first_step": "Primo passo dopo l'installazione: scegli un livello, premi play e blocca lo schermo. L'app continua a leggere le parole mentre sei in viaggio o fai le faccende."
+    }
+  },
+  "summary": "In breve",
+  "app_page": "L'app e tutte le guide"
+}
