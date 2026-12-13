@@ -1,0 +1,39 @@
+{
+  "order": 66,
+  "html_lang": "pl",
+  "site_name": "LC Lab",
+  "home_title": "LC Lab | Poradniki dla początkujących: I Ching, tarot i słówka angielskie",
+  "home_description": "Poradniki LC Lab dla początkujących: jak postawić heksagram I Ching, jak nauczyć się kart tarota i rozkładów oraz jak uczyć się angielskich słówek ze słuchu. Ćwicz z trzema aplikacjami na Androida.",
+  "home_lead": "Jednoosobowe studio aplikacji. Te poradniki wyjaśniają podstawy I Ching, tarota i angielskiego słownictwa. Gdy zechcesz poćwiczyć, wypróbuj odpowiednią aplikację.",
+  "articles": "Poradniki",
+  "download": "Za darmo w Google Play",
+  "download_cta": "Chcesz poćwiczyć? {app} możesz pobrać i używać za darmo",
+  "reflection_note": "Ten artykuł służy autorefleksji i rozrywce.",
+  "ngsl_note": "Źródło NGSL: Browne, C., Culligan, B., & Phillips, J. (2013). The New General Service List. newgeneralservicelist.com, licencja CC BY-SA 4.0.",
+  "related": "Powiązane poradniki",
+  "back_home": "Strona główna",
+  "lang_name": "Polski",
+  "other_langs": "Inne języki",
+  "apps": {
+    "iching": {
+      "name": "Qiangua",
+      "sub": "Karty I Ching",
+      "pitch": "Karty do autorefleksji oparte na 64 heksagramach I Ching, z metodą trzech monet i metodą Kwiatu Śliwy.",
+      "first_step": "Pierwszy krok po instalacji: pomyśl o jednym pytaniu, stuknij Zapytaj, aby otrzymać heksagram metodą trzech monet lub Kwiatu Śliwy, a potem zapisz swoje myśli w dzienniku."
+    },
+    "tarot": {
+      "name": "AuraSpica Tarot",
+      "sub": "Tarot · Lenormand · Runy",
+      "pitch": "Ucz się tarota, kart Lenormand i run, z lekcjami dla początkujących i dziennikiem rozkładów.",
+      "first_step": "Pierwszy krok po instalacji: otwórz Kartę dnia, wylosuj kartę, przeczytaj jej znaczenie i zapisz jedno zdanie w dzienniku. Gdy zechcesz pójść dalej, zacznij kurs dla początkujących."
+    },
+    "english": {
+      "name": "English Words Audio Cruise",
+      "sub": "Ucz się słówek ze słuchu",
+      "pitch": "Ucz się najważniejszych angielskich słów ze słuchu, nawet przy zablokowanym ekranie.",
+      "first_step": "Pierwszy krok po instalacji: wybierz poziom słówek, naciśnij odtwarzanie i zablokuj ekran. Aplikacja dalej czyta słowa na głos, gdy dojeżdżasz do pracy lub zajmujesz się domem."
+    }
+  },
+  "summary": "Najważniejsze w skrócie",
+  "app_page": "O aplikacji i wszystkie poradniki"
+}
