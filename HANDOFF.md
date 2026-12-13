@@ -25,7 +25,7 @@
 - 開新分支發 PR，不直接推 main
 
 ## 進度
-- 謙卦、光穗塔羅、智慧聽覺巡航：13 語 × 19 篇已上線（2026-12-11 加法 fr、義 it；德、土、波另有討論串）
+- 謙卦、光穗塔羅、智慧聽覺巡航：16 語 × 19 篇已上線（2026-12-11 加法 fr、義 it；2026-12-13 加德 de、土 tr、波 pl）
 - 奇門羅盤（com.lclab.qimen）：zh-TW 5 篇（新手入門、八門、排盤、吉方位、擇時）已上線（App 2026-12 上正式版）
 
 ## 待做
@@ -38,7 +38,7 @@
 ## 使用者手動事項
 - Search Console 重新提交 sitemap（奇門文章與 App 落地頁已上線）
 - Search Console「成效」報表的各國曝光，作為後續語言優先順序的參考
-- 已上線：11 語 × 19 篇，推到 main 後由 Actions 部署 Pages
+- 已上線：16 語 × 19 篇，推到 main 後由 Actions 部署 Pages
 - Search Console 已驗證並提交 sitemap；Bing 從 Search Console 匯入；Naver 已驗證。驗證 meta 放在根目錄 `index.html` 的 head
 - 分享預覽圖：`og/<home|iching|tarot|english>.png`（1200×630，英文字，各語言共用），由 `python tools/og.py` 產生；`build.py` 依文章分類自動帶 og:image 與 twitter:card，語言首頁用 home
 
