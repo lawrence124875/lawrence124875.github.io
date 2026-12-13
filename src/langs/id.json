@@ -15,6 +15,12 @@
   "lang_name": "Bahasa Indonesia",
   "other_langs": "Bahasa lain",
   "apps": {
+    "qimen": {
+      "name": "Kompas Qimen",
+      "sub": "Qi Men Dun Jia · Feng Shui",
+      "pitch": "Kompas feng shui yang menempatkan bagan Qi Men Dun Jia (QMDJ) di atas arah nyata, lengkap dengan Delapan Gerbang, hari dan jam baik, serta almanak Tionghoa.",
+      "first_step": "Langkah pertama setelah memasang: izinkan lokasi dan sensor kompas, buka kompas untuk melihat ke arah mana tiap Delapan Gerbang saat ini, lalu cek jam baik hari ini."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "Kartu I Ching",
