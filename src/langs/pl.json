@@ -15,6 +15,12 @@
   "lang_name": "Polski",
   "other_langs": "Inne języki",
   "apps": {
+    "qimen": {
+      "name": "Kompas Qimen",
+      "sub": "Qi Men Dun Jia · Feng Shui",
+      "pitch": "Kompas feng shui, który nakłada mapę Qi Men Dun Jia (QMDJ) na rzeczywiste kierunki, z Ośmioma Bramami, pomyślnymi datami i godzinami oraz chińskim almanachem.",
+      "first_step": "Pierwszy krok po instalacji: zezwól na lokalizację i czujnik kompasu, otwórz kompas, by zobaczyć, gdzie teraz wskazuje każda z Ośmiu Bram, a potem sprawdź dzisiejsze pomyślne godziny."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "Karty I Ching",
