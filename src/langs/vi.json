@@ -15,6 +15,12 @@
   "lang_name": "Tiếng Việt",
   "other_langs": "Ngôn ngữ khác",
   "apps": {
+    "qimen": {
+      "name": "La Bàn Kỳ Môn",
+      "sub": "Kỳ Môn Độn Giáp · Phong thủy",
+      "pitch": "La bàn phong thủy đặt lá số Kỳ Môn Độn Giáp lên đúng phương vị thật, xem hướng Bát Môn, ngày giờ tốt và lịch âm.",
+      "first_step": "Bước đầu tiên sau khi cài: cho phép vị trí và cảm biến la bàn, mở la bàn xem Bát Môn lúc này nằm ở hướng nào, rồi xem khung giờ tốt hôm nay."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "Thẻ Kinh Dịch",
