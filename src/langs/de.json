@@ -15,6 +15,12 @@
   "lang_name": "Deutsch",
   "other_langs": "Weitere Sprachen",
   "apps": {
+    "qimen": {
+      "name": "Qimen-Kompass",
+      "sub": "Qi Men Dun Jia · Feng Shui",
+      "pitch": "Ein Feng-Shui-Kompass, der die Qi-Men-Dun-Jia-Karte (QMDJ) über die realen Himmelsrichtungen legt, mit den Acht Toren, günstigen Terminen und Stunden sowie chinesischem Almanach.",
+      "first_step": "Erster Schritt nach der Installation: Standort und Kompasssensor erlauben, den Kompass öffnen und sehen, in welche Richtung die Acht Tore gerade zeigen, dann die günstigen Stunden von heute prüfen."
+    },
     "iching": {
       "name": "Qiangua",
       "sub": "I-Ging-Karten",
