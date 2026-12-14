@@ -2,8 +2,8 @@
   "order": 90,
   "html_lang": "vi",
   "site_name": "LC Lab",
-  "home_title": "LC Lab | Hướng dẫn cơ bản về Kinh Dịch, Tarot và từ vựng tiếng Anh",
-  "home_description": "Bài hướng dẫn cho người mới từ LC Lab: cách gieo quẻ Kinh Dịch, cách học bài Tarot và trải bài, cách học từ vựng tiếng Anh bằng cách nghe. Thực hành cùng ba ứng dụng Android.",
+  "home_title": "LC Lab | Hướng dẫn cơ bản về Kỳ Môn Độn Giáp, Kinh Dịch, Tarot và từ vựng tiếng Anh",
+  "home_description": "Bài hướng dẫn cho người mới từ LC Lab: Bát Môn của Kỳ Môn Độn Giáp và cách chọn giờ, cách gieo quẻ Kinh Dịch, cách học bài Tarot và trải bài, cách học từ vựng tiếng Anh bằng cách nghe. Thực hành cùng bốn ứng dụng Android.",
   "home_lead": "Một studio ứng dụng nhỏ do một người làm. Ở đây tổng hợp kiến thức nền tảng về Kinh Dịch, Tarot và từ vựng tiếng Anh. Khi muốn thực hành, hãy thử ứng dụng tương ứng.",
   "articles": "Bài hướng dẫn",
   "download": "Tải miễn phí trên Google Play",
@@ -41,5 +41,11 @@
     }
   },
   "summary": "Tóm tắt",
-  "app_page": "Giới thiệu ứng dụng và mọi bài hướng dẫn"
+  "app_page": "Giới thiệu ứng dụng và mọi bài hướng dẫn",
+  "faq": "Câu hỏi thường gặp",
+  "faq_free_q": "{app} có miễn phí không?",
+  "faq_free_a": "Có. {app} được tải miễn phí trên Google Play.",
+  "faq_device_q": "{app} dùng được trên điện thoại nào?",
+  "faq_device_a": "{app} là ứng dụng Android, tải trên Google Play.",
+  "faq_start_q": "Bắt đầu dùng {app} như thế nào?"
 }

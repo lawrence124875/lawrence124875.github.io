@@ -2,8 +2,8 @@
   "order": 52,
   "html_lang": "fr",
   "site_name": "LC Lab",
-  "home_title": "LC Lab | Guides pour débuter le Yi King, le tarot et le vocabulaire anglais",
-  "home_description": "Guides simples de LC Lab : comment tirer un hexagramme du Yi King, apprendre les cartes et les tirages du tarot, et retenir le vocabulaire anglais à l'écoute. Entraînez-vous avec trois applis Android.",
+  "home_title": "LC Lab | Guides pour débuter le Qi Men Dun Jia, le Yi King, le tarot et le vocabulaire anglais",
+  "home_description": "Guides simples de LC Lab : les Huit Portes du Qi Men Dun Jia et le choix du moment, tirer un hexagramme du Yi King, apprendre les cartes et les tirages du tarot, et retenir le vocabulaire anglais à l'écoute. Entraînez-vous avec quatre applis Android.",
   "home_lead": "Un petit studio d'applis tenu par une seule personne. Ces guides expliquent les bases du Yi King, du tarot et du vocabulaire anglais. Quand vous voulez pratiquer, essayez l'appli correspondante.",
   "articles": "Guides",
   "download": "Gratuit sur Google Play",
@@ -41,5 +41,11 @@
     }
   },
   "summary": "L'essentiel",
-  "app_page": "L'appli et tous les guides"
+  "app_page": "L'appli et tous les guides",
+  "faq": "Questions fréquentes",
+  "faq_free_q": "{app} est-elle gratuite ?",
+  "faq_free_a": "Oui. {app} se télécharge gratuitement sur Google Play.",
+  "faq_device_q": "Sur quels téléphones fonctionne {app} ?",
+  "faq_device_a": "{app} est une application Android, à télécharger sur Google Play.",
+  "faq_start_q": "Comment bien démarrer avec {app} ?"
 }

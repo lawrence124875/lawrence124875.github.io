@@ -2,8 +2,8 @@
   "order": 70,
   "html_lang": "id",
   "site_name": "LC Lab",
-  "home_title": "LC Lab | Panduan Pemula I Ching, Tarot, dan Kosakata Bahasa Inggris",
-  "home_description": "Panduan sederhana dari LC Lab: cara melempar I Ching, cara belajar kartu dan susunan tarot, serta cara menghafal kosakata bahasa Inggris lewat mendengar. Latihan langsung dengan tiga aplikasi Android.",
+  "home_title": "LC Lab | Panduan Pemula Qi Men Dun Jia, I Ching, Tarot, dan Kosakata Bahasa Inggris",
+  "home_description": "Panduan sederhana dari LC Lab: Delapan Gerbang Qi Men Dun Jia dan memilih waktu, cara melempar I Ching, cara belajar kartu dan susunan tarot, serta cara menghafal kosakata bahasa Inggris lewat mendengar. Latihan langsung dengan empat aplikasi Android.",
   "home_lead": "Studio aplikasi kecil yang dikelola satu orang. Di sini kami merangkum dasar-dasar I Ching, tarot, dan kosakata bahasa Inggris. Kalau ingin langsung berlatih, coba aplikasinya.",
   "articles": "Panduan",
   "download": "Unduh gratis di Google Play",
@@ -41,5 +41,11 @@
     }
   },
   "summary": "Intinya",
-  "app_page": "Tentang aplikasi dan semua panduan"
+  "app_page": "Tentang aplikasi dan semua panduan",
+  "faq": "Pertanyaan umum",
+  "faq_free_q": "Apakah {app} gratis?",
+  "faq_free_a": "Ya. {app} bisa diunduh gratis di Google Play.",
+  "faq_device_q": "{app} bisa dipakai di ponsel apa saja?",
+  "faq_device_a": "{app} adalah aplikasi Android. Unduh di Google Play.",
+  "faq_start_q": "Bagaimana cara mulai memakai {app}?"
 }

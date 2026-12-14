@@ -2,8 +2,8 @@
   "order": 20,
   "html_lang": "en",
   "site_name": "LC Lab",
-  "home_title": "LC Lab | Beginner Guides to the I Ching, Tarot and English Vocabulary",
-  "home_description": "Beginner guides from LC Lab: how to cast an I Ching hexagram, how to learn tarot cards and spreads, and how to learn English words by listening. Practice with three Android apps.",
+  "home_title": "LC Lab | Beginner Guides to Qi Men Dun Jia, the I Ching, Tarot and English Vocabulary",
+  "home_description": "Beginner guides from LC Lab: Qi Men Dun Jia's Eight Gates and timing, how to cast an I Ching hexagram, how to learn tarot cards and spreads, and how to learn English words by listening. Practice with four Android apps.",
   "home_lead": "A one-person app studio. These guides explain the basics of the I Ching, tarot and English vocabulary. When you want to practice, try the matching app.",
   "articles": "Guides",
   "download": "Free on Google Play",
@@ -41,5 +41,11 @@
     }
   },
   "summary": "Key takeaway",
-  "app_page": "About the app and all guides"
+  "app_page": "About the app and all guides",
+  "faq": "Frequently asked questions",
+  "faq_free_q": "Is {app} free?",
+  "faq_free_a": "Yes. {app} is free to download on Google Play.",
+  "faq_device_q": "Which phones does {app} work on?",
+  "faq_device_a": "{app} is an Android app. You can download it from Google Play.",
+  "faq_start_q": "How do I get started with {app}?"
 }

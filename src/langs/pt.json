@@ -2,8 +2,8 @@
   "order": 60,
   "html_lang": "pt-BR",
   "site_name": "LC Lab",
-  "home_title": "LC Lab | Guias para iniciantes de I Ching, tarô e vocabulário em inglês",
-  "home_description": "Guias simples da LC Lab: como consultar o I Ching, como aprender as cartas e tiragens do tarô e como decorar palavras em inglês ouvindo. Pratique com três apps para Android.",
+  "home_title": "LC Lab | Guias para iniciantes de Qi Men Dun Jia, I Ching, tarô e vocabulário em inglês",
+  "home_description": "Guias simples da LC Lab: as Oito Portas do Qi Men Dun Jia e a escolha do momento, como consultar o I Ching, como aprender as cartas e tiragens do tarô e como decorar palavras em inglês ouvindo. Pratique com quatro apps para Android.",
   "home_lead": "Um pequeno estúdio de apps tocado por uma pessoa só. Aqui explicamos o básico do I Ching, do tarô e do vocabulário em inglês. Quando quiser praticar, experimente o app correspondente.",
   "articles": "Guias",
   "download": "Baixe grátis no Google Play",
@@ -41,5 +41,11 @@
     }
   },
   "summary": "Resumo",
-  "app_page": "O app e todos os guias"
+  "app_page": "O app e todos os guias",
+  "faq": "Perguntas frequentes",
+  "faq_free_q": "{app} é gratuito?",
+  "faq_free_a": "Sim. {app} pode ser baixado de graça no Google Play.",
+  "faq_device_q": "Em quais celulares {app} funciona?",
+  "faq_device_a": "{app} é um app para Android. Baixe no Google Play.",
+  "faq_start_q": "Como começar a usar {app}?"
 }
