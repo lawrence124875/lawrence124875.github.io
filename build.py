@@ -12,6 +12,7 @@ Articles in different languages are paired by the same <app>/<slug> path (used f
 import html
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -32,8 +33,48 @@ PLAY = {
 REFLECTION_APPS = {"qimen", "iching", "tarot"}
 APP_CATEGORY = {"qimen": "LifestyleApplication", "iching": "LifestyleApplication", "tarot": "LifestyleApplication", "english": "EducationalApplication"}
 PUBLISHER = {"@type": "Organization", "name": "LC Lab", "url": f"{BASE}/"}
+NOT_FOUND = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Page not found | LC Lab</title></head>
+<body><p>Page not found. <a href="/">LC Lab home</a> · <a href="/en/">Guides</a> · <a href="/zh-TW/">教學文章</a></p></body></html>
+"""
 # Google Play store-page language (hl=) per site language.
 PLAY_HL = {"zh-TW": "zh-TW", "zh-CN": "zh-CN", "pt": "pt-BR"}
+# Open Graph locale (language_TERRITORY) per site language.
+OG_LOCALE = {"zh-TW": "zh_TW", "zh-CN": "zh_CN", "en": "en_US", "ja": "ja_JP", "ko": "ko_KR", "es": "es_ES",
+             "fr": "fr_FR", "it": "it_IT", "de": "de_DE", "pt": "pt_BR", "pl": "pl_PL", "id": "id_ID",
+             "th": "th_TH", "vi": "vi_VN", "tr": "tr_TR", "ar": "ar_AR"}
+
+
+def git_dates():
+    """{repo path: (first commit date, last commit date)} from git history, for datePublished,
+    dateModified and sitemap lastmod. Empty when git history is unavailable (dates are then left out)."""
+    try:
+        out = subprocess.run(["git", "log", "--format=%x00%cI", "--name-only", "--", "src"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    dates = {}
+    for block in out.split("\0")[1:]:
+        lines = block.strip().splitlines()
+        if not lines:
+            continue
+        when = lines[0]
+        for f in lines[1:]:
+            first, last = dates.get(f, (when, when))
+            dates[f] = (when, last)  # log is newest first: keep the newest as last, the oldest as first
+    return dates
+
+
+DATES = git_dates()
+
+
+def dates_of(*paths):
+    """(first, last) commit date over several source files, or (None, None)."""
+    found = [DATES[p.relative_to(ROOT).as_posix()] for p in paths if p.relative_to(ROOT).as_posix() in DATES]
+    if not found:
+        return None, None
+    return min(f for f, _ in found), max(l for _, l in found)
 
 
 def play(app, lang, medium="home", content=""):
@@ -110,12 +151,25 @@ def lang_switch(lang, variants):
     return f'<nav class="langs" aria-label="{esc(LANGS[lang]["other_langs"])}">{" · ".join(links)}</nav>' if links else ""
 
 
+def og_image(app):
+    return f"{BASE}/og/{app if (ROOT / 'og' / f'{app}.png').exists() else 'home'}.png"
+
+
 def app_ld(lang, app):
     a = LANGS[lang]["apps"][app]
-    return {"@type": "MobileApplication", "name": f"{a['name']} ({a['sub']})", "description": a["pitch"],
-            "operatingSystem": "Android", "applicationCategory": APP_CATEGORY[app], "url": PLAY[app],
-            "installUrl": PLAY[app], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-            "publisher": PUBLISHER}
+    return {"@type": "MobileApplication", "@id": f"{url(lang)}{app}/#app", "name": f"{a['name']} ({a['sub']})",
+            "alternateName": a["name"], "description": a["pitch"], "inLanguage": LANGS[lang]["html_lang"],
+            "operatingSystem": "Android", "applicationCategory": APP_CATEGORY[app], "url": f"{url(lang)}{app}/",
+            "installUrl": PLAY[app], "downloadUrl": PLAY[app], "sameAs": PLAY[app], "image": og_image(app),
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": PUBLISHER}
+
+
+def faq(lang, app):
+    """Plain facts each app page answers, shown on the page and as FAQPage data (for AI answer engines)."""
+    t, a = LANGS[lang], LANGS[lang]["apps"][app]
+    return [(t["faq_free_q"].format(app=a["name"]), t["faq_free_a"].format(app=a["name"])),
+            (t["faq_device_q"].format(app=a["name"]), t["faq_device_a"].format(app=a["name"])),
+            (t["faq_start_q"].format(app=a["name"]), a["first_step"])]
 
 
 def json_ld(data):
@@ -125,10 +179,8 @@ def json_ld(data):
     return f'<script type="application/ld+json">{text}</script>'
 
 
-def page(lang, title, description, canonical, variants, body, ld="", og="home"):
+def page(lang, title, description, canonical, variants, body, ld="", og="home", og_type="website"):
     t = LANGS[lang]
-    if not (ROOT / "og" / f"{og}.png").exists():  # no preview image for this app yet
-        og = "home"
     return f"""<!DOCTYPE html>
 <html lang="{t['html_lang']}" dir="{t.get('dir', 'ltr')}">
 <head>
@@ -141,8 +193,10 @@ def page(lang, title, description, canonical, variants, body, ld="", og="home"):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="{BASE}/og/{og}.png">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="LC Lab">
+<meta property="og:locale" content="{OG_LOCALE.get(lang, lang.replace('-', '_'))}">
+<meta property="og:image" content="{og_image(og)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -215,17 +269,22 @@ def build():
 """ + (f"<section><h2>{esc(t['related'])}</h2>{article_list(lang, related)}</section>" if related else "")
         out = OUT / lang / app / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
+        first, last = dates_of(SRC / "content" / lang / app / f"{slug}.md")
+        art = {"@type": "Article", "headline": m["title"], "description": m["description"], "inLanguage": t["html_lang"],
+               "url": variants[lang], "mainEntityOfPage": variants[lang], "image": og_image(app),
+               "author": PUBLISHER, "publisher": PUBLISHER, "about": app_ld(lang, app)}
+        if first:
+            art.update(datePublished=first, dateModified=last)
         ld = json_ld({"@graph": [
-            {"@type": "Article", "headline": m["title"], "description": m["description"], "inLanguage": t["html_lang"],
-             "url": variants[lang], "mainEntityOfPage": variants[lang], "author": PUBLISHER, "publisher": PUBLISHER,
-             "about": app_ld(lang, app)},
+            art,
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": t["back_home"], "item": url(lang)},
                 {"@type": "ListItem", "position": 2, "name": t["apps"][app]["name"], "item": f"{url(lang)}{app}/"},
                 {"@type": "ListItem", "position": 3, "name": m["title"], "item": variants[lang]}]}]})
-        out.write_text(page(lang, m["title"], m["description"], variants[lang], variants, body, ld, app), encoding="utf-8")
+        out.write_text(page(lang, m["title"], m["description"], variants[lang], variants, body, ld, app, "article"),
+                       encoding="utf-8")
         llms.setdefault(lang, []).append((m["title"], variants[lang], m["description"]))
-        sitemap.append((variants[lang], variants))
+        sitemap.append((variants[lang], variants, last))
 
     for lang, t in LANGS.items():
         for app in APP_ORDER:
@@ -242,14 +301,20 @@ def build():
 <p>{esc(a['first_step'])}</p>
 <a class="btn" href="{play(app, lang, "landing")}" rel="noopener">{esc(t['download'])}</a>
 """ + (f"<section><h2>{esc(t['articles'])}</h2>{article_list(lang, items)}</section>" if items else "")
+            qa = faq(lang, app)
+            body += f"<section class=\"faq\"><h2>{esc(t['faq'])}</h2>" + "".join(
+                f"<h3>{esc(q)}</h3><p>{esc(ans)}</p>" for q, ans in qa) + "</section>"
             variants = {l: f"{url(l)}{app}/" for l in LANGS if app in LANGS[l]["apps"]}
             ld = json_ld({"@graph": [app_ld(lang, app), {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": t["back_home"], "item": url(lang)},
-                {"@type": "ListItem", "position": 2, "name": a["name"], "item": variants[lang]}]}]})
+                {"@type": "ListItem", "position": 2, "name": a["name"], "item": variants[lang]}]},
+                {"@type": "FAQPage", "inLanguage": t["html_lang"], "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in qa]}]})
             out = OUT / lang / app / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(page(lang, title, a["pitch"], variants[lang], variants, body, ld), encoding="utf-8")
-            sitemap.append((variants[lang], variants))
+            out.write_text(page(lang, title, a["pitch"], variants[lang], variants, body, ld, app), encoding="utf-8")
+            _, last = dates_of(SRC / "langs" / f"{lang}.json", *(SRC / "content" / lang / app / f"{s}.md" for _, s, _ in items))
+            sitemap.append((variants[lang], variants, last))
             llms.setdefault(lang, []).insert(0, (title, variants[lang], a["pitch"]))
         cards = []
         for app in APP_ORDER:
@@ -272,23 +337,26 @@ def build():
              "description": t["home_description"], "publisher": PUBLISHER},
             *(app_ld(lang, app) for app in APP_ORDER if app in t["apps"])]})
         out.write_text(page(lang, t["home_title"], t["home_description"], variants[lang], variants, body, ld), encoding="utf-8")
-        sitemap.append((variants[lang], variants))
+        _, last = dates_of(SRC / "langs" / f"{lang}.json", *(SRC / "content" / lang).glob("*/*.md"))
+        sitemap.append((variants[lang], variants, last))
 
     static = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*.html")
                     if p.relative_to(OUT).parts[0] not in LANGS)
-    sitemap[:0] = [(f"{BASE}/" + s.removesuffix("index.html"), {}) for s in static]
+    sitemap[:0] = [(f"{BASE}/" + s.removesuffix("index.html"), {}, None) for s in static]
     entries = []
-    for loc, variants in sitemap:
+    for loc, variants, last in sitemap:
+        lastmod = f"\n    <lastmod>{last}</lastmod>" if last else ""
         alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in variants.items())
         if variants:
             alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{x_default(variants)}"/>'
-        entries.append(f"  <url>\n    <loc>{loc}</loc>{alts}\n  </url>")
+        entries.append(f"  <url>\n    <loc>{loc}</loc>{lastmod}{alts}\n  </url>")
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(entries) + "\n</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     write_llms(llms)
+    (OUT / "404.html").write_text(NOT_FOUND, encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
 
     counts = {l: sum(1 for k in arts if k[0] == l) for l in LANGS}
@@ -299,13 +367,20 @@ def write_llms(llms):
     """llms.txt (llmstxt.org): a plain summary so AI assistants can cite the site and the apps."""
     en = LANGS[DEFAULT_LANG]
     lines = [f"# {en['site_name']}", "", f"> {en['home_description']}", "",
-             "Free Android apps by LC Lab. I Ching and tarot content is for self-reflection and entertainment.", "",
+             "LC Lab is a one-person studio making free Android apps. "
+             f"The site has beginner guides in {len(LANGS)} languages: "
+             + ", ".join(f"{LANGS[l]['lang_name']} (/{l}/)" for l in LANGS) + ".",
+             "Qi Men Dun Jia, I Ching and tarot content is for self-reflection, cultural reference and entertainment.", "",
              "## Apps"]
     for app in APP_ORDER:
         if app not in en["apps"]:
             continue
         a = en["apps"][app]
-        lines.append(f"- [{a['name']} ({a['sub']})]({PLAY[app]}): {a['pitch']}")
+        names = sorted({LANGS[l]["apps"][app]["name"] for l in LANGS if app in LANGS[l]["apps"]} - {a["name"]})
+        lines.append(f"- [{a['name']} ({a['sub']})]({PLAY[app]}): {a['pitch']} Free on Google Play (Android). "
+                     f"Guide page: {url(DEFAULT_LANG)}{app}/. Also known as: {', '.join(names)}.")
+    lines += ["", "## Facts", "- Developer: LC Lab (Lawrence Chang)", "- Platform: Android, Google Play",
+              "- Price: free to download", f"- Website: {BASE}/", f"- Sitemap: {BASE}/sitemap.xml"]
     for lang in [DEFAULT_LANG] + [l for l in LANGS if l != DEFAULT_LANG]:
         if lang in llms:
             lines += ["", f"## {LANGS[lang]['lang_name']} ({lang})"]

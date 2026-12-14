@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history: article dates and sitemap lastmod come from git
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,6 +37,15 @@ jobs:
             done
           done
           python -c "import xml.dom.minidom as m; m.parse('_site/sitemap.xml')"
+          python - <<'PY'
+          import glob, json, re
+          n = 0
+          for f in glob.glob('_site/*/**/index.html', recursive=True):
+              for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', open(f, encoding='utf-8').read()):
+                  json.loads(m); n += 1
+          assert 'lastmod' in open('_site/sitemap.xml').read(), 'sitemap has no lastmod'
+          print(f'JSON-LD blocks valid: {n}')
+          PY
           echo "Pages checked: $(find $(ls -d _site/*/ | grep -E '/[a-z]{2}(-[A-Z]{2})?/$') -name index.html | wc -l)" >> "$GITHUB_STEP_SUMMARY"
           exit $bad
       - uses: actions/upload-pages-artifact@v3

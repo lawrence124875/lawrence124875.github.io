@@ -2,8 +2,8 @@
   "order": 96,
   "html_lang": "tr",
   "site_name": "LC Lab",
-  "home_title": "LC Lab | I Ching, Tarot ve İngilizce Kelime için Başlangıç Rehberleri",
-  "home_description": "LC Lab'den yeni başlayanlar için rehberler: I Ching heksagramı nasıl açılır, tarot kartları ve açılımları nasıl öğrenilir, İngilizce kelimeler dinleyerek nasıl öğrenilir. Üç Android uygulamasıyla pratik yapın.",
+  "home_title": "LC Lab | Qi Men Dun Jia, I Ching, Tarot ve İngilizce Kelime için Başlangıç Rehberleri",
+  "home_description": "LC Lab'den yeni başlayanlar için rehberler: Qi Men Dun Jia'nın Sekiz Kapısı ve zaman seçimi, I Ching heksagramı nasıl açılır, tarot kartları ve açılımları nasıl öğrenilir, İngilizce kelimeler dinleyerek nasıl öğrenilir. Dört Android uygulamasıyla pratik yapın.",
   "home_lead": "Tek kişilik bir uygulama stüdyosu. Bu rehberler I Ching, tarot ve İngilizce kelime öğreniminin temellerini anlatır. Pratik yapmak istediğinde ilgili uygulamayı dene.",
   "articles": "Rehberler",
   "download": "Google Play'de ücretsiz",
@@ -41,5 +41,11 @@
     }
   },
   "summary": "Özetle",
-  "app_page": "Uygulama hakkında ve tüm rehberler"
+  "app_page": "Uygulama hakkında ve tüm rehberler",
+  "faq": "Sık sorulan sorular",
+  "faq_free_q": "{app} ücretsiz mi?",
+  "faq_free_a": "Evet. {app} Google Play'den ücretsiz indirilebilir.",
+  "faq_device_q": "{app} hangi telefonlarda çalışır?",
+  "faq_device_a": "{app} bir Android uygulamasıdır, Google Play'den indirilebilir.",
+  "faq_start_q": "{app} ile nasıl başlarım?"
 }

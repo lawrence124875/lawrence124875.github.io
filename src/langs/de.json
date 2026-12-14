@@ -2,8 +2,8 @@
   "order": 56,
   "html_lang": "de",
   "site_name": "LC Lab",
-  "home_title": "LC Lab | Einsteiger-Anleitungen zu I Ging, Tarot und englischem Wortschatz",
-  "home_description": "Anleitungen für Einsteiger von LC Lab: ein I-Ging-Hexagramm werfen, Tarotkarten und Legesysteme lernen und englische Vokabeln durch Zuhören lernen. Üben mit drei Android-Apps.",
+  "home_title": "LC Lab | Einsteiger-Anleitungen zu Qi Men Dun Jia, I Ging, Tarot und englischem Wortschatz",
+  "home_description": "Anleitungen für Einsteiger von LC Lab: die Acht Tore des Qi Men Dun Jia und die Wahl des Zeitpunkts, ein I-Ging-Hexagramm werfen, Tarotkarten und Legesysteme lernen und englische Vokabeln durch Zuhören lernen. Üben mit vier Android-Apps.",
   "home_lead": "Ein Ein-Personen-App-Studio. Diese Anleitungen erklären die Grundlagen von I Ging, Tarot und englischem Wortschatz. Wenn du üben möchtest, probiere die passende App aus.",
   "articles": "Anleitungen",
   "download": "Kostenlos bei Google Play",
@@ -41,5 +41,11 @@
     }
   },
   "summary": "Das Wichtigste in Kürze",
-  "app_page": "Über die App und alle Anleitungen"
+  "app_page": "Über die App und alle Anleitungen",
+  "faq": "Häufige Fragen",
+  "faq_free_q": "Ist {app} kostenlos?",
+  "faq_free_a": "Ja. {app} lässt sich kostenlos bei Google Play herunterladen.",
+  "faq_device_q": "Auf welchen Handys läuft {app}?",
+  "faq_device_a": "{app} ist eine Android-App und bei Google Play erhältlich.",
+  "faq_start_q": "Wie fange ich mit {app} an?"
 }

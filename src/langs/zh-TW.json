@@ -41,5 +41,11 @@
     }
   },
   "summary": "重點",
-  "app_page": "App 介紹與所有教學"
+  "app_page": "App 介紹與所有教學",
+  "faq": "常見問題",
+  "faq_free_q": "{app} 要付費嗎？",
+  "faq_free_a": "不用，{app} 可在 Google Play 免費下載。",
+  "faq_device_q": "{app} 可以在哪些手機上使用？",
+  "faq_device_a": "{app} 是 Android App，請到 Google Play 下載。",
+  "faq_start_q": "{app} 下載後要怎麼開始？"
 }
