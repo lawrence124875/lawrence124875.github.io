@@ -62,3 +62,24 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    # Tell Bing, Naver and other IndexNow engines about changed pages once they are live.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown==3.7
+      - run: python build.py
+      - name: Submit changed URLs
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: python tools/indexnow.py | tee -a "$GITHUB_STEP_SUMMARY"
