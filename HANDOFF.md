@@ -18,6 +18,7 @@
 - 每語每 App 一個落地頁 `/<語言>/<app>/`（介紹、下載後第一步、全部文章）；文章開頭用 description 自動產生「重點」摘要框（GEO 用的直接答案），下載框附 `first_step`。新語言要在 `src/langs/<語言>.json` 補 `summary`、`app_page`、`apps.*.first_step`
 - 下載連結自動帶安裝來源（Play Console「使用者取得」報表可看）：utm_source=lclab_site、utm_medium=home／landing／article、utm_campaign=語言、utm_content=文章 slug
 - SEO/GEO（2026-12-14）：每頁 og:locale、og:site_name，文章 og:type=article；文章 JSON-LD 帶 datePublished/dateModified（取自 git，CI 用完整歷史）與 image；sitemap 帶 lastmod；App 落地頁加「常見問題」與 FAQPage（字串在語言 JSON 的 `faq*`）；MobileApplication 帶各語名稱、落地頁網址與下載連結；llms.txt 加 Facts 與各語 App 名稱；404.html 不收錄；根目錄 index.html 補 canonical、16 語連結、Organization 資料
+- IndexNow（Bing、Naver 等）：根目錄金鑰檔 `<金鑰>.txt`，推到 main 部署後 `tools/indexnow.py` 送出 2 天內有更新的網址；commit 訊息含 `[indexnow-all]` 送全部
 - `.github/workflows/site.yml`：PR 只建置並檢查 title、description、canonical、hreflang、sitemap；推到 main 後部署 Pages
 
 ## 原則
@@ -37,7 +38,7 @@
 - Search Console 有數據後，依各國曝光補文章或調整標題
 
 ## 使用者手動事項
-- Search Console 重新提交 sitemap（奇門文章與 App 落地頁已上線）
+- Search Console sitemap 已於 2026-12-14 重新提交
 - Search Console「成效」報表的各國曝光，作為後續語言優先順序的參考
 - 已上線：16 語 × 19 篇，推到 main 後由 Actions 部署 Pages
 - Search Console 已驗證並提交 sitemap；Bing 從 Search Console 匯入；Naver 已驗證。驗證 meta 放在根目錄 `index.html` 的 head
