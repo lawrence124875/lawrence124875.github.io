@@ -1,0 +1,47 @@
+{
+  "order": 58,
+  "html_lang": "nl",
+  "site_name": "LC Lab",
+  "home_title": "LC Lab | Uitleg voor beginners over Qi Men Dun Jia, I Tjing en tarot",
+  "home_description": "Gidsen voor beginners van LC Lab: de Acht Poorten van Qi Men Dun Jia en het kiezen van een moment, een I Tjing-hexagram werpen, tarotkaarten en leggingen leren. Oefen met drie Android-apps (interface in het Engels).",
+  "home_lead": "Een app-studio van één persoon. Deze gidsen leggen de basis uit van Qi Men Dun Jia, de I Tjing en tarot. Wil je oefenen, probeer dan de bijbehorende app. De apps hebben een Engelstalige interface.",
+  "articles": "Gidsen",
+  "download": "Gratis op Google Play",
+  "download_cta": "Klaar om te oefenen? {app} kun je gratis downloaden en gebruiken",
+  "reflection_note": "Dit artikel is bedoeld voor zelfreflectie en vermaak.",
+  "ngsl_note": "Bron van de NGSL: Browne, C., Culligan, B., & Phillips, J. (2013). The New General Service List. newgeneralservicelist.com, gelicenseerd onder CC BY-SA 4.0.",
+  "related": "Meer gidsen",
+  "back_home": "Home",
+  "lang_name": "Nederlands",
+  "other_langs": "Andere talen",
+  "ui_note": "Let op: de app-interface is in het Engels (er is geen Nederlandse vertaling).",
+  "apps": {
+    "qimen": {
+      "name": "Qimen Compass",
+      "sub": "Qi Men Dun Jia · Feng shui",
+      "pitch": "Een feng-shui-kompas dat de Qi Men Dun Jia-kaart (QMDJ) over de echte windrichtingen legt, met de Acht Poorten, gunstige dagen en uren en een Chinese almanak.",
+      "first_step": "Eerste stap na de installatie: sta locatie en de kompassensor toe, open het kompas en kijk in welke richting de Acht Poorten nu wijzen. Bekijk daarna de gunstige uren van vandaag."
+    },
+    "iching": {
+      "name": "Qiangua",
+      "sub": "I Tjing-kaarten",
+      "pitch": "Kaarten voor zelfreflectie gebaseerd op de 64 hexagrammen van de I Tjing, met de muntmethode en de pruimenbloesemmethode.",
+      "first_step": "Eerste stap na de installatie: denk aan een vraag, tik op de raadpleegknop om met drie munten of de pruimenbloesemmethode een hexagram te krijgen en noteer je gedachten in het dagboek."
+    },
+    "tarot": {
+      "name": "AuraSpica Tarot",
+      "sub": "Tarot · Lenormand · Runen",
+      "pitch": "Leer tarot, Lenormand en runen, met lessen voor beginners en een dagboek voor je leggingen.",
+      "first_step": "Eerste stap na de installatie: open de dagkaart, trek je kaart, lees de betekenis en schrijf één regel in het dagboek. Begin met de beginnerscursus als je dieper wilt gaan."
+    }
+  },
+  "summary": "In het kort",
+  "app_page": "Over de app en alle gidsen",
+  "faq": "Veelgestelde vragen",
+  "faq_free_q": "Is {app} gratis?",
+  "faq_free_a": "Ja. {app} kun je gratis downloaden via Google Play.",
+  "faq_device_q": "Op welke telefoons werkt {app}?",
+  "faq_device_a": "{app} is een Android-app en staat in Google Play.",
+  "faq_start_q": "Hoe begin ik met {app}?",
+  "faq_lang_q": "Is {app} in het Nederlands?"
+}
