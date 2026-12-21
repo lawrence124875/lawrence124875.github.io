@@ -40,6 +40,11 @@
 
 ## 使用者手動事項
 - Search Console sitemap 已於 2026-12-21 重新提交（加 nl、sv 後共 562 個網址；狀態仍顯示「無法擷取」，Google 會自行重試）。每日送索引進度記在專案檔 site-seo/index-requests.md
+- 搜尋平台狀態（2026-12-21）：sitemap 562 網址＝18 語（zh-TW 41、nl/sv 各 24、其餘 15 語各 31）＋8 個根目錄頁
+  - Google Search Console：12/21 重送 sitemap，仍顯示「無法擷取」；每日送索引進度記在專案檔 site-seo/index-requests.md
+  - Bing Webmaster：12/21 重送 sitemap（處理中，前次讀到 514）；IndexNow 已收到 561 個網址
+  - Naver：IndexNow 送出回應 200；Search Advisor 後台 Claude in Chrome 不能開，要他自己看
+  - Yandex：IndexNow（api.indexnow.org）會轉給 Yandex；Webmaster 後台待他登入 Yandex 後再加網站、驗證、送 sitemap
 - Search Console「成效」報表的各國曝光，作為後續語言優先順序的參考
 - 已上線：16 語 × 19 篇，推到 main 後由 Actions 部署 Pages
 - Search Console 已驗證並提交 sitemap；Bing 從 Search Console 匯入；Naver 已驗證。驗證 meta 放在根目錄 `index.html` 的 head
