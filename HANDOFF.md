@@ -39,7 +39,7 @@
 - Search Console 有數據後，依各國曝光補文章或調整標題
 
 ## 使用者手動事項
-- Search Console sitemap 已於 2026-12-14 重新提交
+- Search Console sitemap 已於 2026-12-21 重新提交（加 nl、sv 後共 562 個網址；狀態仍顯示「無法擷取」，Google 會自行重試）。每日送索引進度記在專案檔 site-seo/index-requests.md
 - Search Console「成效」報表的各國曝光，作為後續語言優先順序的參考
 - 已上線：16 語 × 19 篇，推到 main 後由 Actions 部署 Pages
 - Search Console 已驗證並提交 sitemap；Bing 從 Search Console 匯入；Naver 已驗證。驗證 meta 放在根目錄 `index.html` 的 head
