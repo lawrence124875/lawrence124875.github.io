@@ -43,7 +43,7 @@ PLAY_HL = {"zh-TW": "zh-TW", "zh-CN": "zh-CN", "pt": "pt-BR"}
 # Open Graph locale (language_TERRITORY) per site language.
 OG_LOCALE = {"zh-TW": "zh_TW", "zh-CN": "zh_CN", "en": "en_US", "ja": "ja_JP", "ko": "ko_KR", "es": "es_ES",
              "fr": "fr_FR", "it": "it_IT", "de": "de_DE", "pt": "pt_BR", "pl": "pl_PL", "id": "id_ID",
-             "th": "th_TH", "vi": "vi_VN", "tr": "tr_TR", "ar": "ar_AR"}
+             "th": "th_TH", "vi": "vi_VN", "tr": "tr_TR", "ar": "ar_AR", "nl": "nl_NL", "sv": "sv_SE"}
 
 
 def git_dates():
@@ -164,12 +164,18 @@ def app_ld(lang, app):
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": PUBLISHER}
 
 
+def ui_note(t):
+    """Optional language note (e.g. nl, sv: the apps' interface is in English)."""
+    return f'<p class="note">{esc(t["ui_note"])}</p>' if t.get("ui_note") else ""
+
+
 def faq(lang, app):
     """Plain facts each app page answers, shown on the page and as FAQPage data (for AI answer engines)."""
     t, a = LANGS[lang], LANGS[lang]["apps"][app]
     return [(t["faq_free_q"].format(app=a["name"]), t["faq_free_a"].format(app=a["name"])),
             (t["faq_device_q"].format(app=a["name"]), t["faq_device_a"].format(app=a["name"])),
-            (t["faq_start_q"].format(app=a["name"]), a["first_step"])]
+            (t["faq_start_q"].format(app=a["name"]), a["first_step"])] + (
+        [(t["faq_lang_q"].format(app=a["name"]), t["ui_note"])] if t.get("faq_lang_q") and t.get("ui_note") else [])
 
 
 def json_ld(data):
@@ -220,6 +226,7 @@ def cta(lang, app, slug=""):
     return f"""<aside class="cta">
 <p class="cta-title">{esc(t['download_cta'].format(app=a['name']))}</p>
 <p>{esc(a['pitch'])}</p>
+{ui_note(t)}
 <p>{esc(a['first_step'])}</p>
 <a class="btn" href="{play(app, lang, "article", slug)}" rel="noopener">{esc(t['download'])}</a>
 </aside>"""
@@ -297,6 +304,7 @@ def build():
             body = f"""<p class="crumb"><a href="/{lang}/">{esc(t['back_home'])}</a></p>
 <h1>{esc(a['name'])} <span class="sub">{esc(a['sub'])}</span></h1>
 <p class="lead">{esc(a['pitch'])}</p>
+{ui_note(t)}
 {note}
 <p>{esc(a['first_step'])}</p>
 <a class="btn" href="{play(app, lang, "landing")}" rel="noopener">{esc(t['download'])}</a>
@@ -325,6 +333,7 @@ def build():
             cards.append(f"""<section class="card" id="{app}">
 <h2><a href="/{lang}/{app}/">{esc(a['name'])}</a> <span class="sub">{esc(a['sub'])}</span></h2>
 <p>{esc(a['pitch'])}</p>
+{ui_note(t)}
 {article_list(lang, items) if items else ''}
 <a class="btn" href="{play(app, lang)}" rel="noopener">{esc(t['download'])}</a>
 </section>""")

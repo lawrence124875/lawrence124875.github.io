@@ -1,0 +1,47 @@
+{
+  "order": 60,
+  "html_lang": "sv",
+  "site_name": "LC Lab",
+  "home_title": "LC Lab | Nybörjarguider om Qi Men Dun Jia, I Ching och tarot",
+  "home_description": "Guider för nybörjare från LC Lab: Qi Men Dun Jias åtta portar och val av tidpunkt, att kasta ett I Ching-hexagram, lära sig tarotkort och läggningar. Öva med tre Android-appar (gränssnitt på engelska).",
+  "home_lead": "En enmansstudio för appar. De här guiderna förklarar grunderna i Qi Men Dun Jia, I Ching och tarot. Vill du öva kan du prova appen som hör till. Apparna har ett engelskt gränssnitt.",
+  "articles": "Guider",
+  "download": "Gratis på Google Play",
+  "download_cta": "Redo att öva? {app} är gratis att ladda ner och använda",
+  "reflection_note": "Den här artikeln är avsedd för självreflektion och underhållning.",
+  "ngsl_note": "Källa för NGSL: Browne, C., Culligan, B., & Phillips, J. (2013). The New General Service List. newgeneralservicelist.com, licensierad under CC BY-SA 4.0.",
+  "related": "Fler guider",
+  "back_home": "Startsida",
+  "lang_name": "Svenska",
+  "other_langs": "Andra språk",
+  "ui_note": "Obs: appens gränssnitt är på engelska (det finns ingen svensk översättning).",
+  "apps": {
+    "qimen": {
+      "name": "Qimen Compass",
+      "sub": "Qi Men Dun Jia · Feng shui",
+      "pitch": "En feng shui-kompass som lägger Qi Men Dun Jia-kartan (QMDJ) över de verkliga väderstrecken, med de åtta portarna, gynnsamma dagar och timmar samt en kinesisk almanacka.",
+      "first_step": "Första steget efter installationen: tillåt plats och kompassensor, öppna kompassen och se åt vilket håll de åtta portarna pekar just nu. Kolla sedan dagens gynnsamma timmar."
+    },
+    "iching": {
+      "name": "Qiangua",
+      "sub": "I Ching-kort",
+      "pitch": "Kort för självreflektion baserade på I Chings 64 hexagram, med myntmetoden och plommonblomsmetoden.",
+      "first_step": "Första steget efter installationen: tänk på en fråga, tryck på knappen för att fråga och få ett hexagram med tre mynt eller plommonblomsmetoden, och skriv ner dina tankar i dagboken."
+    },
+    "tarot": {
+      "name": "AuraSpica Tarot",
+      "sub": "Tarot · Lenormand · Runor",
+      "pitch": "Lär dig tarot, Lenormand och runor, med lektioner för nybörjare och en dagbok för dina läggningar.",
+      "first_step": "Första steget efter installationen: öppna dagens kort, dra ditt kort, läs betydelsen och skriv en rad i dagboken. Börja nybörjarkursen när du vill gå djupare."
+    }
+  },
+  "summary": "Kort sammanfattning",
+  "app_page": "Om appen och alla guider",
+  "faq": "Vanliga frågor",
+  "faq_free_q": "Är {app} gratis?",
+  "faq_free_a": "Ja. {app} är gratis att ladda ner från Google Play.",
+  "faq_device_q": "Vilka telefoner fungerar {app} på?",
+  "faq_device_a": "{app} är en Android-app och finns på Google Play.",
+  "faq_start_q": "Hur kommer jag igång med {app}?",
+  "faq_lang_q": "Finns {app} på svenska?"
+}
