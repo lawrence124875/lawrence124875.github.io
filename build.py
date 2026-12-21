@@ -350,7 +350,7 @@ def build():
         sitemap.append((variants[lang], variants, last))
 
     static = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*.html")
-                    if p.relative_to(OUT).parts[0] not in LANGS)
+                    if p.relative_to(OUT).parts[0] not in LANGS and not p.name.startswith("yandex_"))
     sitemap[:0] = [(f"{BASE}/" + s.removesuffix("index.html"), {}, None) for s in static]
     entries = []
     for loc, variants, last in sitemap:
