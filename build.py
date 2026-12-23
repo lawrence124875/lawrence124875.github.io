@@ -86,7 +86,7 @@ def play(app, lang, medium="home", content=""):
         utm += f"%26utm_content%3D{content}"
     return f"{PLAY[app]}&hl={PLAY_HL.get(lang, lang)}&referrer={utm}"
 # Paths at the repo root that are not part of the published site.
-SKIP = {".git", ".github", "_site", "src", "tools", "build.py", "HANDOFF.md", "README.md", ".gitignore"}
+SKIP = {".git", ".github", "_site", "src", "tools", "build.py", "HANDOFF.md", "AGENTS.md", "README.md", ".gitignore"}
 
 LANGS = dict(sorted(
     ((p.stem, json.loads(p.read_text(encoding="utf-8"))) for p in (SRC / "langs").glob("*.json")),
