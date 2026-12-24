@@ -6,6 +6,7 @@ or every URL when the commit message contains [indexnow-all].
 Key file: /c388c2f982b268ce641bd18a704724ea.txt at the site root (published by build.py as a root file).
 """
 import datetime as dt
+import glob
 import json
 import os
 import re
@@ -16,7 +17,7 @@ HOST = "lawrence124875.github.io"
 KEY = "c388c2f982b268ce641bd18a704724ea"
 ENDPOINTS = ["https://api.indexnow.org/indexnow", "https://searchadvisor.naver.com/indexnow"]
 
-xml = open("_site/sitemap.xml", encoding="utf-8").read()
+xml = "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob("_site/sitemap-*.xml")))
 entries = re.findall(r"<url>\s*<loc>([^<]+)</loc>(?:\s*<lastmod>([^<]+)</lastmod>)?", xml)
 send_all = "[indexnow-all]" in os.environ.get("COMMIT_MESSAGE", "")
 cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)

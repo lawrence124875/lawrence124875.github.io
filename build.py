@@ -4,11 +4,12 @@
 - Copies existing hand-written pages (index.html, tarot-cards/, terms/, app-ads.txt ...) as-is.
 - Renders src/content/<lang>/<app>/<slug>.md into /<lang>/<app>/<slug>/index.html.
 - Renders a home page per language at /<lang>/.
-- Writes sitemap.xml and robots.txt.
+- Writes sitemap.xml (index), sitemap-<lang>.xml, sitemap-root.xml and robots.txt.
 
 Add a language: add src/langs/<lang>.json ("order" sets its place in the language list) and write articles under src/content/<lang>/.
 Articles in different languages are paired by the same <app>/<slug> path (used for hreflang).
 """
+import datetime as dt
 import html
 import json
 import shutil
@@ -378,24 +379,37 @@ def build():
     static = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*.html")
                     if p.relative_to(OUT).parts[0] not in LANGS and not p.name.startswith("yandex_"))
     sitemap[:0] = [(f"{BASE}/" + s.removesuffix("index.html"), {}, None) for s in static]
-    entries = []
+    # One small sitemap per language (plus sitemap-root.xml) behind a sitemap index at /sitemap.xml.
+    # They stay at the site root: a sitemap only covers URLs at or below its own folder.
+    groups = {}  # "root" or lang -> [(entry, lastmod)]
     for loc, variants, last in sitemap:
         lastmod = f"\n    <lastmod>{last}</lastmod>" if last else ""
         alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in variants.items())
         if variants:
             alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{x_default(variants)}"/>'
-        entries.append(f"  <url>\n    <loc>{loc}</loc>{lastmod}{alts}\n  </url>")
+        top = loc.removeprefix(f"{BASE}/").split("/")[0]
+        groups.setdefault(top if top in LANGS else "root", []).append(
+            (f"  <url>\n    <loc>{loc}</loc>{lastmod}{alts}\n  </url>", last))
+    index = []
+    for name, entries in groups.items():
+        (OUT / f"sitemap-{name}.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(e for e, _ in entries) + "\n</urlset>\n", encoding="utf-8")
+        newest = max((last for _, last in entries if last), key=dt.datetime.fromisoformat, default=None)
+        lastmod = f"\n    <lastmod>{newest}</lastmod>" if newest else ""
+        index.append(f"  <sitemap>\n    <loc>{BASE}/sitemap-{name}.xml</loc>{lastmod}\n  </sitemap>")
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-        + "\n".join(entries) + "\n</urlset>\n", encoding="utf-8")
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(index) + "\n</sitemapindex>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     write_llms(llms)
     (OUT / "404.html").write_text(NOT_FOUND, encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
 
     counts = {l: sum(1 for k in arts if k[0] == l) for l in LANGS}
-    print(f"Built {len(arts)} articles {counts}, {len(LANGS)} home pages, sitemap with {len(sitemap)} URLs")
+    print(f"Built {len(arts)} articles {counts}, {len(LANGS)} home pages, {len(groups)} sitemaps with {len(sitemap)} URLs")
 
 
 def write_llms(llms):

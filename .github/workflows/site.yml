@@ -36,14 +36,25 @@ jobs:
               grep -q "$tag" "$f" || { echo "::error file=$f::missing $tag"; bad=1; }
             done
           done
-          python -c "import xml.dom.minidom as m; m.parse('_site/sitemap.xml')"
           python - <<'PY'
           import glob, json, re
           n = 0
           for f in glob.glob('_site/*/**/index.html', recursive=True):
               for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', open(f, encoding='utf-8').read()):
                   json.loads(m); n += 1
-          assert 'lastmod' in open('_site/sitemap.xml').read(), 'sitemap has no lastmod'
+          import xml.etree.ElementTree as ET
+          ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+          base = 'https://lawrence124875.github.io/'
+          index = ET.parse('_site/sitemap.xml').getroot()
+          assert index.tag == ns + 'sitemapindex', 'sitemap.xml is not a sitemap index'
+          listed = sorted(e.text.removeprefix(base) for e in index.iter(ns + 'loc'))
+          assert listed == sorted(f.removeprefix('_site/') for f in glob.glob('_site/sitemap-*.xml')), 'index and files differ'
+          locs = [e.text for f in listed for e in ET.parse('_site/' + f).getroot().iter(ns + 'loc')]
+          pages = {f.removeprefix('_site/').removesuffix('index.html') for f in glob.glob('_site/**/*.html', recursive=True)
+                   if not f.startswith('_site/yandex_') and f != '_site/404.html'}
+          assert len(locs) == len(set(locs)) and {l.removeprefix(base) for l in locs} == pages, 'sitemaps do not match the pages'
+          assert 'lastmod' in open('_site/sitemap-en.xml').read(), 'sitemap has no lastmod'
+          print(f'Sitemaps: {len(listed)}, URLs: {len(locs)}')
           print(f'JSON-LD blocks valid: {n}')
           PY
           echo "Pages checked: $(find $(ls -d _site/*/ | grep -E '/[a-z]{2}(-[A-Z]{2})?/$') -name index.html | wc -l)" >> "$GITHUB_STEP_SUMMARY"
