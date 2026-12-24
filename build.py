@@ -24,12 +24,16 @@ OUT = ROOT / "_site"
 BASE = "https://lawrence124875.github.io"
 DEFAULT_LANG = "en"
 APP_ORDER = ["qimen", "iching", "tarot", "english"]
-PLAY = {
-    "qimen": "https://play.google.com/store/apps/details?id=com.lclab.qimen",
-    "iching": "https://play.google.com/store/apps/details?id=com.lclab.qiangua",
-    "tarot": "https://play.google.com/store/apps/details?id=com.lclab.tarot",
-    "english": "https://play.google.com/store/apps/details?id=tw.bcc.englishapp",
-}
+PACKAGE = {"qimen": "com.lclab.qimen", "iching": "com.lclab.qiangua", "tarot": "com.lclab.tarot", "english": "tw.bcc.englishapp"}
+# App names used in tracking (utm_campaign and the GA4 play_click event).
+TRACK_NAME = {"qimen": "qimen", "iching": "qiangua", "tarot": "tarot", "english": "english"}
+# Plain store address, for structured data and llms.txt only; links people click use play_url().
+PLAY = {app: f"https://play.google.com/store/apps/details?id={pkg}" for app, pkg in PACKAGE.items()}
+GA_ID = "G-N3HEE5KMM7"
+ANALYTICS = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>{(SRC / "analytics.js").read_text(encoding="utf-8").strip()
+          .replace("__GA_ID__", GA_ID)
+          .replace("__APPS__", json.dumps({PACKAGE[a]: TRACK_NAME[a] for a in APP_ORDER}))}</script>"""
 REFLECTION_APPS = {"qimen", "iching", "tarot"}
 APP_CATEGORY = {"qimen": "LifestyleApplication", "iching": "LifestyleApplication", "tarot": "LifestyleApplication", "english": "EducationalApplication"}
 PUBLISHER = {"@type": "Organization", "name": "LC Lab", "url": f"{BASE}/"}
@@ -38,8 +42,6 @@ NOT_FOUND = """<!DOCTYPE html>
 <meta name="robots" content="noindex"><title>Page not found | LC Lab</title></head>
 <body><p>Page not found. <a href="/">LC Lab home</a> · <a href="/en/">Guides</a> · <a href="/zh-TW/">教學文章</a></p></body></html>
 """
-# Google Play store-page language (hl=) per site language.
-PLAY_HL = {"zh-TW": "zh-TW", "zh-CN": "zh-CN", "pt": "pt-BR"}
 # Open Graph locale (language_TERRITORY) per site language.
 OG_LOCALE = {"zh-TW": "zh_TW", "zh-CN": "zh_CN", "en": "en_US", "ja": "ja_JP", "ko": "ko_KR", "es": "es_ES",
              "fr": "fr_FR", "it": "it_IT", "de": "de_DE", "pt": "pt_BR", "pl": "pl_PL", "id": "id_ID",
@@ -77,14 +79,26 @@ def dates_of(*paths):
     return min(f for f, _ in found), max(l for _, l in found)
 
 
-def play(app, lang, medium="home", content=""):
-    """Store link with page language and an install referrer (UTM), so Play Console
-    acquisition reports show which page and language each install came from.
-    utm_campaign = language, utm_medium = home | landing | article, utm_content = article slug."""
-    utm = f"utm_source%3Dlclab_site%26utm_medium%3D{medium}%26utm_campaign%3D{lang}"
-    if content:
-        utm += f"%26utm_content%3D{content}"
-    return f"{PLAY[app]}&hl={PLAY_HL.get(lang, lang)}&referrer={utm}"
+def play_url(package, lang, app, medium):
+    """Store link with an install referrer, so Play Console acquisition reports show where installs come from.
+    medium = home | category (app landing page) | article | footer; lang is "root" for the root index.html."""
+    return (f"https://play.google.com/store/apps/details?id={package}"
+            f"&referrer=utm_source%3Dwebsite%26utm_medium%3D{medium}%26utm_campaign%3D{lang}_{app}")
+
+
+def play(app, lang, medium):
+    return play_url(PACKAGE[app], lang, TRACK_NAME[app], medium)
+
+
+def track_root_page():
+    """The hand-written root index.html gets the same analytics and store links as the generated pages."""
+    path = OUT / "index.html"
+    text = path.read_text(encoding="utf-8").replace("</head>", f"{ANALYTICS}\n</head>", 1)
+    for app in APP_ORDER:
+        text = text.replace(f'href="{PLAY[app]}"', f'href="{play(app, "root", "home")}"')
+    path.write_text(text, encoding="utf-8")
+
+
 # Paths at the repo root that are not part of the published site.
 SKIP = {".git", ".github", "_site", "src", "tools", "build.py", "HANDOFF.md", "AGENTS.md", "README.md", ".gitignore"}
 
@@ -207,6 +221,7 @@ def page(lang, title, description, canonical, variants, body, ld="", og="home", 
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
+{ANALYTICS}
 <style>{CSS}</style>
 </head>
 <body>
@@ -220,7 +235,7 @@ def page(lang, title, description, canonical, variants, body, ld="", og="home", 
 """
 
 
-def cta(lang, app, slug=""):
+def cta(lang, app):
     t = LANGS[lang]
     a = t["apps"][app]
     return f"""<aside class="cta">
@@ -228,7 +243,7 @@ def cta(lang, app, slug=""):
 <p>{esc(a['pitch'])}</p>
 {ui_note(t)}
 <p>{esc(a['first_step'])}</p>
-<a class="btn" href="{play(app, lang, "article", slug)}" rel="noopener">{esc(t['download'])}</a>
+<a class="btn" href="{play(app, lang, "article")}" rel="noopener">{esc(t['download'])}</a>
 </aside>"""
 
 
@@ -245,6 +260,8 @@ def build():
         if p.name in SKIP or p.name in LANGS:
             continue
         (shutil.copytree if p.is_dir() else shutil.copy2)(p, OUT / p.name)
+
+    track_root_page()
 
     arts = load_articles()
     md = markdown.Markdown(extensions=["tables", "sane_lists"])
@@ -271,7 +288,7 @@ def build():
 {top_note}
 {content}
 {source_note}
-{"".join(cta(lang, a, slug) for a in (m["apps"] or [app]))}
+{"".join(cta(lang, a) for a in (m["apps"] or [app]))}
 </article>
 """ + (f"<section><h2>{esc(t['related'])}</h2>{article_list(lang, related)}</section>" if related else "")
         out = OUT / lang / app / slug / "index.html"
@@ -307,7 +324,7 @@ def build():
 {ui_note(t)}
 {note}
 <p>{esc(a['first_step'])}</p>
-<a class="btn" href="{play(app, lang, "landing")}" rel="noopener">{esc(t['download'])}</a>
+<a class="btn" href="{play(app, lang, "category")}" rel="noopener">{esc(t['download'])}</a>
 """ + (f"<section><h2>{esc(t['articles'])}</h2>{article_list(lang, items)}</section>" if items else "")
             qa = faq(lang, app)
             body += f"<section class=\"faq\"><h2>{esc(t['faq'])}</h2>" + "".join(
@@ -335,7 +352,7 @@ def build():
 <p>{esc(a['pitch'])}</p>
 {ui_note(t)}
 {article_list(lang, items) if items else ''}
-<a class="btn" href="{play(app, lang)}" rel="noopener">{esc(t['download'])}</a>
+<a class="btn" href="{play(app, lang, "home")}" rel="noopener">{esc(t['download'])}</a>
 </section>""")
         body = f"<h1>{esc(t['site_name'])}</h1>\n<p class=\"lead\">{esc(t['home_lead'])}</p>\n" + "\n".join(cards)
         variants = {l: url(l) for l in LANGS}
