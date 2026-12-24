@@ -29,11 +29,20 @@ PACKAGE = {"qimen": "com.lclab.qimen", "iching": "com.lclab.qiangua", "tarot": "
 TRACK_NAME = {"qimen": "qimen", "iching": "qiangua", "tarot": "tarot", "english": "english"}
 # Plain store address, for structured data and llms.txt only; links people click use play_url().
 PLAY = {app: f"https://play.google.com/store/apps/details?id={pkg}" for app, pkg in PACKAGE.items()}
+# GA4 property "LC Lab"
 GA_ID = "G-N3HEE5KMM7"
-ANALYTICS = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<script>{(SRC / "analytics.js").read_text(encoding="utf-8").strip()
-          .replace("__GA_ID__", GA_ID)
-          .replace("__APPS__", json.dumps({PACKAGE[a]: TRACK_NAME[a] for a in APP_ORDER}))}</script>"""
+CONSENT = json.loads((SRC / "consent.json").read_text(encoding="utf-8"))
+ANALYTICS_JS = ((SRC / "analytics.js").read_text(encoding="utf-8").strip()
+                .replace("__GA_ID__", GA_ID)
+                .replace("__APPS__", json.dumps({PACKAGE[a]: TRACK_NAME[a] for a in APP_ORDER})))
+
+
+def analytics(lang):
+    """GA4 loader. Visitors in Europe see a cookie banner (src/consent.json) and nothing loads until they accept."""
+    text = json.dumps(CONSENT[lang], ensure_ascii=False).replace("</", "<\\/")
+    return f'<script>{ANALYTICS_JS.replace("__TEXT__", text)}</script>'
+
+
 REFLECTION_APPS = {"qimen", "iching", "tarot"}
 APP_CATEGORY = {"qimen": "LifestyleApplication", "iching": "LifestyleApplication", "tarot": "LifestyleApplication", "english": "EducationalApplication"}
 PUBLISHER = {"@type": "Organization", "name": "LC Lab", "url": f"{BASE}/"}
@@ -93,7 +102,7 @@ def play(app, lang, medium):
 def track_root_page():
     """The hand-written root index.html gets the same analytics and store links as the generated pages."""
     path = OUT / "index.html"
-    text = path.read_text(encoding="utf-8").replace("</head>", f"{ANALYTICS}\n</head>", 1)
+    text = path.read_text(encoding="utf-8").replace("</head>", f"{analytics('root')}\n</head>", 1)
     for app in APP_ORDER:
         text = text.replace(f'href="{PLAY[app]}"', f'href="{play(app, "root", "home")}"')
     path.write_text(text, encoding="utf-8")
@@ -221,7 +230,7 @@ def page(lang, title, description, canonical, variants, body, ld="", og="home", 
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
-{ANALYTICS}
+{analytics(lang)}
 <style>{CSS}</style>
 </head>
 <body>
