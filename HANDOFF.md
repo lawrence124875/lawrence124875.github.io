@@ -42,9 +42,8 @@
 - Search Console 有數據後，依各國曝光補文章或調整標題
 
 ## 使用者手動事項
-- Search Console sitemap 已於 2026-12-21 重新提交（加 nl、sv 後共 562 個網址；狀態仍顯示「無法擷取」，Google 會自行重試）。每日送索引進度記在專案檔 site-seo/index-requests.md
 - 搜尋平台狀態（2026-12-21）：sitemap 562 網址＝18 語（zh-TW 41、nl/sv 各 24、其餘 15 語各 31）＋8 個根目錄頁
-  - Google Search Console（要用 lawrence124875 那個 Google 帳號，網址加 /u/1/）：12/24 複查 sitemap 仍「無法擷取」、從未讀取，但即時測試顯示 Google 抓得到 sitemap.xml，檔案沒問題，不必改程式或重送。12/21 資料已收錄 36 頁（11 月下旬約 11 頁），含繁中四款介紹頁；另 10 頁「已檢索尚未建立索引」。送索引每日約 10 頁，由「每日網站檢查」任務統一送，其他討論串不要另外送，以免搶配額；進度記在該任務專案檔 site-seo/index-requests.md
+  - Google Search Console（要用 lawrence124875 那個 Google 帳號，網址加 /u/1/）：12/24 複查 sitemap 仍「無法擷取」、從未讀取，但即時測試顯示 Google 抓得到 sitemap.xml，檔案沒問題。同日拆成索引＋19 個小檔後重送 `sitemap.xml`，另單獨送 `sitemap-zh-TW.xml` 作對照，剛送出仍顯示「無法擷取」；12/28 複查，之前不要再改或重送。12/21 資料已收錄 36 頁（11 月下旬約 11 頁），含繁中四款介紹頁；另 10 頁「已檢索尚未建立索引」。送索引每日約 10 頁，由「每日網站檢查」任務統一送，其他討論串不要另外送，以免搶配額；進度記在該任務專案檔 site-seo/index-requests.md
   - 外部連結：12/24 四個公開 App repo 的 README 已加介紹頁與三篇教學連結（GitHub 連結多為 nofollow，主要幫助被發現）。PTT Android 板禁止開發者自行宣傳，須先送板主審核，不要直接發
   - AlternativeTo（帳號 Lawrence124875）：12/24 四款 App 已送出、走免費排隊（不買 25／35 美元加速），審核可能很久且不保證審到；狀態看 alternativeto.net/my-submissions/。每款附 2–3 個同類 App；原始碼欄填 Source available 並附公開 repo 連結；價格明細未填（選填）
   - Bing Webmaster：12/21 重送 sitemap（處理中，前次讀到 514）；IndexNow 已收到 561 個網址
