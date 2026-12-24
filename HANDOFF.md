@@ -12,6 +12,7 @@
   - 不同語言用相同的 `<app>/<slug>` 配對，自動產生 hreflang
   - 奇門、塔羅、易經文章自動加「供自我反思與娛樂」；內文出現 NGSL 時自動加出處
   - 文末下載按鈕與延伸閱讀自動產生
+- Sitemap（2026-12-24 拆分）：`sitemap.xml` 是索引，指向 `sitemap-root.xml` 與每語一檔 `sitemap-<語言>.xml`（各約 70 KB，原本單檔 1.2 MB），都放根目錄；新增語言會自動多一檔。robots.txt 只指向索引。CI 會核對索引、檔案與實際頁面一致
 - `src/style.css`：共用樣式，內嵌進每頁
 - `tools/og.py`：產生 `og/` 分享預覽圖（不複製進 `_site`，`og/` 會）
 - 每頁自動加 JSON-LD 結構化資料（文章：Article＋BreadcrumbList；首頁：WebSite＋3 個 MobileApplication），並產生 `llms.txt` 供 AI 搜尋引用（GEO）
