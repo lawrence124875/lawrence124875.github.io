@@ -4,7 +4,7 @@
   "site_name": "LC Lab",
   "home_title": "LC Lab | Panduan Pemula Qi Men Dun Jia, I Ching, Tarot, dan Kosakata Bahasa Inggris",
   "home_description": "Panduan sederhana dari LC Lab: Delapan Gerbang Qi Men Dun Jia dan memilih waktu, cara melempar I Ching, cara belajar kartu dan susunan tarot, serta cara menghafal kosakata bahasa Inggris lewat mendengar. Latihan langsung dengan empat aplikasi Android.",
-  "home_lead": "Studio aplikasi kecil yang dikelola satu orang. Di sini kami merangkum dasar-dasar Qi Men Dun Jia, I Ching, tarot, dan kosakata bahasa Inggris. Kalau ingin langsung berlatih, coba aplikasinya.",
+  "home_lead": "Studio aplikasi kecil yang dikelola satu orang. Di sini kami merangkum dasar-dasar Qi Men Dun Jia, I Ching, tarot, kosakata bahasa Inggris, dan cara belajar bahasa Mandarin. Kalau ingin langsung berlatih, coba aplikasinya.",
   "articles": "Panduan",
   "download": "Unduh gratis di Google Play",
   "download_cta": "Ingin praktik? Unduh dan pakai {app} secara gratis",
@@ -38,6 +38,26 @@
       "sub": "Hafal kosakata lewat mendengar",
       "pitch": "Hafalkan kosakata inti bahasa Inggris lewat mendengar, bahkan saat layar terkunci.",
       "first_step": "Langkah pertama setelah memasang: pilih level kata, tekan putar, lalu kunci layar. Kata-kata tetap dibacakan saat kamu di perjalanan atau mengerjakan pekerjaan rumah."
+    },
+    "chinese": {
+      "name": "Belajar Mandarin Sambil Dengar",
+      "sub": "Kosakata Mandarin lewat mendengar",
+      "pitch": "Aplikasi yang membacakan kosakata Mandarin di latar belakang: 13.290 kata dalam 7 level TBCL, semuanya dengan pinyin dan contoh kalimat, bisa pilih aksara tradisional atau sederhana.",
+      "first_step": "Langkah pertama setelah memasang: pilih TBCL level 1, tekan putar, lalu kunci layar. Kamu akan mendengar kata Mandarin, kemudian artinya.",
+      "faq": [
+        [
+          "Kapan Belajar Mandarin Sambil Dengar bisa diunduh?",
+          "Aplikasinya belum dirilis. Versi Android sedang disiapkan."
+        ],
+        [
+          "Kata apa saja yang ada di dalamnya?",
+          "Semua 7 level daftar kata TBCL dari Taiwan, totalnya 13.290 kata. Setiap kata punya pinyin dan contoh kalimat, dengan arti dalam 14 bahasa termasuk bahasa Indonesia."
+        ],
+        [
+          "Pelafalannya versi Tiongkok atau Taiwan?",
+          "Pelafalan mengikuti standar Tiongkok daratan, dengan catatan pada kata yang berbeda di Taiwan. Aksaranya bisa diganti antara tradisional dan sederhana."
+        ]
+      ]
     }
   },
   "summary": "Intinya",
@@ -47,5 +67,7 @@
   "faq_free_a": "Ya. {app} bisa diunduh gratis di Google Play.",
   "faq_device_q": "{app} bisa dipakai di ponsel apa saja?",
   "faq_device_a": "{app} adalah aplikasi Android. Unduh di Google Play.",
-  "faq_start_q": "Bagaimana cara mulai memakai {app}?"
+  "faq_start_q": "Bagaimana cara mulai memakai {app}?",
+  "coming_soon": "Belum dirilis. Versi Android sedang disiapkan.",
+  "tbcl_note": "Sumber daftar kata TBCL: National Academy for Educational Research (Taiwan), daftar kata TBCL revisi 2026, coct.naer.edu.tw, berlisensi CC BY."
 }

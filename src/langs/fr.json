@@ -4,7 +4,7 @@
   "site_name": "LC Lab",
   "home_title": "LC Lab | Guides pour débuter le Qi Men Dun Jia, le Yi King, le tarot et le vocabulaire anglais",
   "home_description": "Guides simples de LC Lab : les Huit Portes du Qi Men Dun Jia et le choix du moment, tirer un hexagramme du Yi King, apprendre les cartes et les tirages du tarot, et retenir le vocabulaire anglais à l'écoute. Entraînez-vous avec quatre applis Android.",
-  "home_lead": "Un petit studio d'applis tenu par une seule personne. Ces guides expliquent les bases du Qi Men Dun Jia, du Yi King, du tarot et du vocabulaire anglais. Quand vous voulez pratiquer, essayez l'appli correspondante.",
+  "home_lead": "Un petit studio d'applis tenu par une seule personne. Ces guides expliquent les bases du Qi Men Dun Jia, du Yi King, du tarot, du vocabulaire anglais et de l'apprentissage du chinois. Quand vous voulez pratiquer, essayez l'appli correspondante.",
   "articles": "Guides",
   "download": "Gratuit sur Google Play",
   "download_cta": "Envie de pratiquer ? {app} se télécharge et s'utilise gratuitement",
@@ -38,6 +38,26 @@
       "sub": "Apprendre l'anglais à l'écoute",
       "pitch": "Apprenez les mots anglais essentiels à l'écoute, même écran verrouillé.",
       "first_step": "Première étape après l'installation : choisissez un niveau, appuyez sur lecture et verrouillez l'écran. L'appli continue de lire les mots pendant vos trajets ou vos tâches ménagères."
+    },
+    "chinese": {
+      "name": "Le Chinois en Écoutant",
+      "sub": "Le vocabulaire chinois à l'oreille",
+      "pitch": "L'appli qui lit le vocabulaire chinois en arrière-plan : 13 290 mots répartis sur les 7 niveaux TBCL, tous avec pinyin et phrase d'exemple, en caractères traditionnels ou simplifiés.",
+      "first_step": "Première étape après l'installation : choisissez le niveau 1 du TBCL, appuyez sur lecture et verrouillez l'écran. Vous entendez le mot chinois, puis son sens.",
+      "faq": [
+        [
+          "Quand pourra-t-on télécharger Le Chinois en Écoutant ?",
+          "L'appli n'est pas encore disponible. La version Android est en préparation."
+        ],
+        [
+          "Quels mots contient-elle ?",
+          "Les 7 niveaux de la liste TBCL de Taïwan, soit 13 290 mots. Chacun est accompagné du pinyin et d'une phrase d'exemple, avec un sens donné en 14 langues, dont le français."
+        ],
+        [
+          "Quelle prononciation est utilisée, Chine continentale ou Taïwan ?",
+          "Celle du standard de Chine continentale, avec une note lorsque Taïwan dit le mot autrement. On peut passer des caractères traditionnels aux simplifiés."
+        ]
+      ]
     }
   },
   "summary": "L'essentiel",
@@ -47,5 +67,7 @@
   "faq_free_a": "Oui. {app} se télécharge gratuitement sur Google Play.",
   "faq_device_q": "Sur quels téléphones fonctionne {app} ?",
   "faq_device_a": "{app} est une application Android, à télécharger sur Google Play.",
-  "faq_start_q": "Comment bien démarrer avec {app} ?"
+  "faq_start_q": "Comment bien démarrer avec {app} ?",
+  "coming_soon": "Pas encore disponible. La version Android est en préparation.",
+  "tbcl_note": "Source de la liste TBCL : National Academy for Educational Research (Taïwan), liste de vocabulaire TBCL, révision 2026, coct.naer.edu.tw, sous licence CC BY."
 }

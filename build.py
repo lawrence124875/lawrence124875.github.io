@@ -24,10 +24,13 @@ SRC = ROOT / "src"
 OUT = ROOT / "_site"
 BASE = "https://lawrence124875.github.io"
 DEFAULT_LANG = "en"
-APP_ORDER = ["qimen", "iching", "tarot", "english"]
-PACKAGE = {"qimen": "com.lclab.qimen", "iching": "com.lclab.qiangua", "tarot": "com.lclab.tarot", "english": "tw.bcc.englishapp"}
+APP_ORDER = ["qimen", "iching", "tarot", "english", "chinese"]
+# Apps not on Google Play yet: pages show "coming_soon" instead of any store link. Remove an app here on release.
+UNRELEASED = {"chinese"}
+PACKAGE = {"qimen": "com.lclab.qimen", "iching": "com.lclab.qiangua", "tarot": "com.lclab.tarot", "english": "tw.bcc.englishapp",
+           "chinese": "com.lclab.chineseaudio"}
 # App names used in tracking (utm_campaign and the GA4 play_click event).
-TRACK_NAME = {"qimen": "qimen", "iching": "qiangua", "tarot": "tarot", "english": "english"}
+TRACK_NAME = {"qimen": "qimen", "iching": "qiangua", "tarot": "tarot", "english": "english", "chinese": "chinese"}
 # Plain store address, for structured data and llms.txt only; links people click use play_url().
 PLAY = {app: f"https://play.google.com/store/apps/details?id={pkg}" for app, pkg in PACKAGE.items()}
 # GA4 property "LC Lab"
@@ -45,7 +48,8 @@ def analytics(lang):
 
 
 REFLECTION_APPS = {"qimen", "iching", "tarot"}
-APP_CATEGORY = {"qimen": "LifestyleApplication", "iching": "LifestyleApplication", "tarot": "LifestyleApplication", "english": "EducationalApplication"}
+APP_CATEGORY = {"qimen": "LifestyleApplication", "iching": "LifestyleApplication", "tarot": "LifestyleApplication", "english": "EducationalApplication",
+                "chinese": "EducationalApplication"}
 PUBLISHER = {"@type": "Organization", "name": "LC Lab", "url": f"{BASE}/"}
 NOT_FOUND = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -98,6 +102,13 @@ def play_url(package, lang, app, medium):
 
 def play(app, lang, medium):
     return play_url(PACKAGE[app], lang, TRACK_NAME[app], medium)
+
+
+def store_button(app, lang, medium):
+    """Download button, or a plain "not released yet" line for apps that are not on Google Play."""
+    if app in UNRELEASED:
+        return f'<p class="soon">{esc(LANGS[lang]["coming_soon"])}</p>'
+    return f'<a class="btn" href="{play(app, lang, medium)}" rel="noopener">{esc(LANGS[lang]["download"])}</a>'
 
 
 def track_root_page():
@@ -181,11 +192,15 @@ def og_image(app):
 
 def app_ld(lang, app):
     a = LANGS[lang]["apps"][app]
-    return {"@type": "MobileApplication", "@id": f"{url(lang)}{app}/#app", "name": f"{a['name']} ({a['sub']})",
+    data = {"@type": "MobileApplication", "@id": f"{url(lang)}{app}/#app", "name": f"{a['name']} ({a['sub']})",
             "alternateName": a["name"], "description": a["pitch"], "inLanguage": LANGS[lang]["html_lang"],
             "operatingSystem": "Android", "applicationCategory": APP_CATEGORY[app], "url": f"{url(lang)}{app}/",
             "installUrl": PLAY[app], "downloadUrl": PLAY[app], "sameAs": PLAY[app], "image": og_image(app),
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": PUBLISHER}
+    if app in UNRELEASED:  # no store page and no price to state yet
+        for key in ("installUrl", "downloadUrl", "sameAs", "offers"):
+            del data[key]
+    return data
 
 
 def ui_note(t):
@@ -196,6 +211,8 @@ def ui_note(t):
 def faq(lang, app):
     """Plain facts each app page answers, shown on the page and as FAQPage data (for AI answer engines)."""
     t, a = LANGS[lang], LANGS[lang]["apps"][app]
+    if app in UNRELEASED:
+        return [(q, ans) for q, ans in a["faq"]]
     return [(t["faq_free_q"].format(app=a["name"]), t["faq_free_a"].format(app=a["name"])),
             (t["faq_device_q"].format(app=a["name"]), t["faq_device_a"].format(app=a["name"])),
             (t["faq_start_q"].format(app=a["name"]), a["first_step"])] + (
@@ -248,12 +265,18 @@ def page(lang, title, description, canonical, variants, body, ld="", og="home", 
 def cta(lang, app):
     t = LANGS[lang]
     a = t["apps"][app]
+    if app in UNRELEASED:
+        return f"""<aside class="cta">
+<p class="cta-title">{esc(a['name'])}</p>
+<p>{esc(a['pitch'])}</p>
+{store_button(app, lang, "article")}
+</aside>"""
     return f"""<aside class="cta">
 <p class="cta-title">{esc(t['download_cta'].format(app=a['name']))}</p>
 <p>{esc(a['pitch'])}</p>
 {ui_note(t)}
 <p>{esc(a['first_step'])}</p>
-<a class="btn" href="{play(app, lang, "article")}" rel="noopener">{esc(t['download'])}</a>
+{store_button(app, lang, "article")}
 </aside>"""
 
 
@@ -290,6 +313,8 @@ def build():
         content = md.convert(m["body"])
         top_note = f'<p class="note">{esc(t["reflection_note"])}</p>' if app in REFLECTION_APPS else ""
         source_note = f'<p class="note">{esc(t["ngsl_note"])}</p>' if "NGSL" in m["body"] else ""
+        if app == "chinese" and "TBCL" in m["body"]:
+            source_note = f'<p class="note">{esc(t["tbcl_note"])}</p>'
         related = [x for x in by_lang_app[(lang, app)] if x[1] != slug]
         body = f"""<article>
 <p class="crumb"><a href="/{lang}/">{esc(t['back_home'])}</a> {'‹' if t.get('dir') == 'rtl' else '›'} <a href="/{lang}/{app}/">{esc(t['apps'][app]['name'])}</a></p>
@@ -333,8 +358,8 @@ def build():
 <p class="lead">{esc(a['pitch'])}</p>
 {ui_note(t)}
 {note}
-<p>{esc(a['first_step'])}</p>
-<a class="btn" href="{play(app, lang, "category")}" rel="noopener">{esc(t['download'])}</a>
+{"" if app in UNRELEASED else f"<p>{esc(a['first_step'])}</p>"}
+{store_button(app, lang, "category")}
 """ + (f"<section><h2>{esc(t['articles'])}</h2>{article_list(lang, items)}</section>" if items else "")
             qa = faq(lang, app)
             body += f"<section class=\"faq\"><h2>{esc(t['faq'])}</h2>" + "".join(
@@ -362,7 +387,7 @@ def build():
 <p>{esc(a['pitch'])}</p>
 {ui_note(t)}
 {article_list(lang, items) if items else ''}
-<a class="btn" href="{play(app, lang, "home")}" rel="noopener">{esc(t['download'])}</a>
+{store_button(app, lang, "home")}
 </section>""")
         body = f"<h1>{esc(t['site_name'])}</h1>\n<p class=\"lead\">{esc(t['home_lead'])}</p>\n" + "\n".join(cards)
         variants = {l: url(l) for l in LANGS}
@@ -426,7 +451,9 @@ def write_llms(llms):
             continue
         a = en["apps"][app]
         names = sorted({LANGS[l]["apps"][app]["name"] for l in LANGS if app in LANGS[l]["apps"]} - {a["name"]})
-        lines.append(f"- [{a['name']} ({a['sub']})]({PLAY[app]}): {a['pitch']} Free on Google Play (Android). "
+        link, status = (f"{url(DEFAULT_LANG)}{app}/", "Android app, not released yet.") if app in UNRELEASED else (
+            PLAY[app], "Free on Google Play (Android).")
+        lines.append(f"- [{a['name']} ({a['sub']})]({link}): {a['pitch']} {status} "
                      f"Guide page: {url(DEFAULT_LANG)}{app}/. Also known as: {', '.join(names)}.")
     lines += ["", "## Facts", "- Developer: LC Lab (Lawrence Chang)", "- Platform: Android, Google Play",
               "- Price: free to download", f"- Website: {BASE}/", f"- Sitemap: {BASE}/sitemap.xml"]

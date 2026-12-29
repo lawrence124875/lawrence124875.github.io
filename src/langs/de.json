@@ -4,7 +4,7 @@
   "site_name": "LC Lab",
   "home_title": "LC Lab | Einsteiger-Anleitungen zu Qi Men Dun Jia, I Ging, Tarot und englischem Wortschatz",
   "home_description": "Anleitungen für Einsteiger von LC Lab: die Acht Tore des Qi Men Dun Jia und die Wahl des Zeitpunkts, ein I-Ging-Hexagramm werfen, Tarotkarten und Legesysteme lernen und englische Vokabeln durch Zuhören lernen. Üben mit vier Android-Apps.",
-  "home_lead": "Ein Ein-Personen-App-Studio. Diese Anleitungen erklären die Grundlagen von Qi Men Dun Jia, I Ging, Tarot und englischem Wortschatz. Wenn du üben möchtest, probiere die passende App aus.",
+  "home_lead": "Ein Ein-Personen-App-Studio. Diese Anleitungen erklären die Grundlagen von Qi Men Dun Jia, I Ging, Tarot, englischem Wortschatz und Chinesischlernen. Wenn du üben möchtest, probiere die passende App aus.",
   "articles": "Anleitungen",
   "download": "Kostenlos bei Google Play",
   "download_cta": "Bereit zum Üben? {app} kannst du kostenlos herunterladen und nutzen",
@@ -38,6 +38,26 @@
       "sub": "Vokabeln durch Zuhören lernen",
       "pitch": "Lerne die wichtigsten englischen Wörter durch Zuhören, auch bei gesperrtem Bildschirm.",
       "first_step": "Erster Schritt nach der Installation: Wähle eine Wortstufe, drück auf Abspielen und sperr den Bildschirm. Die App liest weiter Wörter vor, während du pendelst oder im Haushalt beschäftigt bist."
+    },
+    "chinese": {
+      "name": "Chinesisch Hören & Lernen",
+      "sub": "Chinesische Vokabeln durch Zuhören",
+      "pitch": "Die App liest chinesische Vokabeln im Hintergrund vor: 13.290 Wörter in 7 TBCL-Stufen, alle mit Pinyin und Beispielsatz, wahlweise in traditionellen oder vereinfachten Schriftzeichen.",
+      "first_step": "Erster Schritt nach der Installation: TBCL-Stufe 1 wählen, auf Abspielen tippen und den Bildschirm sperren. Du hörst zuerst das chinesische Wort, dann die Bedeutung.",
+      "faq": [
+        [
+          "Wann kann ich Chinesisch Hören & Lernen herunterladen?",
+          "Die App ist noch nicht erschienen. Die Android-Version ist in Vorbereitung."
+        ],
+        [
+          "Welche Wörter enthält die App?",
+          "Alle 7 Stufen der TBCL-Wortliste aus Taiwan, insgesamt 13.290 Wörter. Jedes Wort hat Pinyin und einen Beispielsatz, die Bedeutungen gibt es in 14 Sprachen, auch auf Deutsch."
+        ],
+        [
+          "Ist die Aussprache festlandchinesisch oder taiwanisch?",
+          "Sie folgt dem Standard des chinesischen Festlands. Wo man in Taiwan anders spricht, steht ein Hinweis. Zwischen traditionellen und vereinfachten Zeichen kannst du wechseln."
+        ]
+      ]
     }
   },
   "summary": "Das Wichtigste in Kürze",
@@ -47,5 +67,7 @@
   "faq_free_a": "Ja. {app} lässt sich kostenlos bei Google Play herunterladen.",
   "faq_device_q": "Auf welchen Handys läuft {app}?",
   "faq_device_a": "{app} ist eine Android-App und bei Google Play erhältlich.",
-  "faq_start_q": "Wie fange ich mit {app} an?"
+  "faq_start_q": "Wie fange ich mit {app} an?",
+  "coming_soon": "Noch nicht erschienen. Die Android-Version ist in Vorbereitung.",
+  "tbcl_note": "Quelle der TBCL-Wortliste: National Academy for Educational Research (Taiwan), TBCL-Wortliste, Überarbeitung 2026, coct.naer.edu.tw, lizenziert unter CC BY."
 }
