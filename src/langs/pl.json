@@ -4,7 +4,7 @@
   "site_name": "LC Lab",
   "home_title": "LC Lab | Poradniki dla początkujących: Qi Men Dun Jia, I Ching, tarot i słówka angielskie",
   "home_description": "Poradniki LC Lab dla początkujących: Osiem Bram Qi Men Dun Jia i wybór pomyślnego czasu, jak postawić heksagram I Ching, jak nauczyć się kart tarota i rozkładów oraz jak uczyć się angielskich słówek ze słuchu. Ćwicz z czterema aplikacjami na Androida.",
-  "home_lead": "Jednoosobowe studio aplikacji. Te poradniki wyjaśniają podstawy Qi Men Dun Jia, I Ching, tarota i angielskiego słownictwa. Gdy zechcesz poćwiczyć, wypróbuj odpowiednią aplikację.",
+  "home_lead": "Jednoosobowe studio aplikacji. Te poradniki wyjaśniają podstawy Qi Men Dun Jia, I Ching, tarota, angielskiego słownictwa i nauki chińskiego. Gdy zechcesz poćwiczyć, wypróbuj odpowiednią aplikację.",
   "articles": "Poradniki",
   "download": "Za darmo w Google Play",
   "download_cta": "Chcesz poćwiczyć? {app} możesz pobrać i używać za darmo",
@@ -38,6 +38,26 @@
       "sub": "Ucz się słówek ze słuchu",
       "pitch": "Ucz się najważniejszych angielskich słów ze słuchu, nawet przy zablokowanym ekranie.",
       "first_step": "Pierwszy krok po instalacji: wybierz poziom słówek, naciśnij odtwarzanie i zablokuj ekran. Aplikacja dalej czyta słowa na głos, gdy dojeżdżasz do pracy lub zajmujesz się domem."
+    },
+    "chinese": {
+      "name": "Chiński ze Słuchu",
+      "sub": "Chińskie słówka ze słuchu",
+      "pitch": "Aplikacja, która czyta chińskie słówka w tle: 13 290 słów na 7 poziomach TBCL, każde z pinyinem i przykładowym zdaniem, w znakach tradycyjnych lub uproszczonych.",
+      "first_step": "Pierwszy krok po instalacji: wybierz poziom 1 TBCL, naciśnij odtwarzanie i zablokuj ekran. Najpierw usłyszysz chińskie słowo, potem jego znaczenie.",
+      "faq": [
+        [
+          "Kiedy będzie można pobrać Chiński ze Słuchu?",
+          "Aplikacja nie jest jeszcze dostępna. Wersja na Androida jest w przygotowaniu."
+        ],
+        [
+          "Jakie słowa zawiera?",
+          "Wszystkie 7 poziomów tajwańskiej listy TBCL, razem 13 290 słów. Każde ma pinyin i przykładowe zdanie, a znaczenia są w 14 językach, także po polsku."
+        ],
+        [
+          "Czy wymowa jest z Chin kontynentalnych, czy z Tajwanu?",
+          "Opiera się na standardzie Chin kontynentalnych, a gdy na Tajwanie mówi się inaczej, jest o tym uwaga. Można przełączać znaki tradycyjne i uproszczone."
+        ]
+      ]
     }
   },
   "summary": "Najważniejsze w skrócie",
@@ -47,5 +67,7 @@
   "faq_free_a": "Tak. Aplikację {app} pobierzesz za darmo z Google Play.",
   "faq_device_q": "Na jakich telefonach działa {app}?",
   "faq_device_a": "{app} to aplikacja na Androida, dostępna w Google Play.",
-  "faq_start_q": "Jak zacząć korzystać z aplikacji {app}?"
+  "faq_start_q": "Jak zacząć korzystać z aplikacji {app}?",
+  "coming_soon": "Aplikacja nie jest jeszcze dostępna. Wersja na Androida jest w przygotowaniu.",
+  "tbcl_note": "Źródło listy TBCL: National Academy for Educational Research (Tajwan), lista słów TBCL, wersja poprawiona 2026, coct.naer.edu.tw, na licencji CC BY."
 }

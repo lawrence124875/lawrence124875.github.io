@@ -49,6 +49,7 @@ IMAGES = {
     "iching": ("#5B4A32", "Qiangua · I Ching", "64 hexagram cards for daily reflection", "Guides · Coins · Plum Blossom", hexagram, (850, 175)),
     "tarot": ("#3B2F5C", "AuraSpica Tarot", "Tarot · Lenormand · Runes", "Guides for beginners", star, (960, 315)),
     "english": ("#1F5A7A", "Audio Cruise", "Learn English words by listening", "Plays on the lock screen", waves, (860, 315)),
+    "chinese": ("#8A5A12", "Learn Chinese", "Audio Cruise: words by listening", "Pinyin · Tones · Characters", waves, (860, 315)),
 }
 
 

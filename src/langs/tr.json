@@ -4,7 +4,7 @@
   "site_name": "LC Lab",
   "home_title": "LC Lab | Qi Men Dun Jia, I Ching, Tarot ve İngilizce Kelime için Başlangıç Rehberleri",
   "home_description": "LC Lab'den yeni başlayanlar için rehberler: Qi Men Dun Jia'nın Sekiz Kapısı ve zaman seçimi, I Ching heksagramı nasıl açılır, tarot kartları ve açılımları nasıl öğrenilir, İngilizce kelimeler dinleyerek nasıl öğrenilir. Dört Android uygulamasıyla pratik yapın.",
-  "home_lead": "Tek kişilik bir uygulama stüdyosu. Bu rehberler Qi Men Dun Jia, I Ching, tarot ve İngilizce kelime öğreniminin temellerini anlatır. Pratik yapmak istediğinde ilgili uygulamayı dene.",
+  "home_lead": "Tek kişilik bir uygulama stüdyosu. Bu rehberler Qi Men Dun Jia, I Ching, tarot, İngilizce kelime ve Çince öğreniminin temellerini anlatır. Pratik yapmak istediğinde ilgili uygulamayı dene.",
   "articles": "Rehberler",
   "download": "Google Play'de ücretsiz",
   "download_cta": "Pratik yapmaya hazır mısın? {app} ücretsiz indirilir ve kullanılır",
@@ -38,6 +38,26 @@
       "sub": "Dinleyerek kelime öğren",
       "pitch": "Temel İngilizce kelimeleri ekran kilitliyken bile dinleyerek öğren.",
       "first_step": "Kurduktan sonra ilk adım: Bir kelime seviyesi seç, oynat'a bas ve ekranı kilitle. Sen yoldayken ya da ev işi yaparken kelimeleri sesli okumaya devam eder."
+    },
+    "chinese": {
+      "name": "Dinleyerek Çince Öğren",
+      "sub": "Kulaktan Çince kelime",
+      "pitch": "Çince kelimeleri arka planda okuyan uygulama: 7 TBCL seviyesinde 13.290 kelime, hepsi pinyin ve örnek cümleyle, geleneksel veya basitleştirilmiş karakterlerle.",
+      "first_step": "Kurduktan sonraki ilk adım: TBCL 1. seviyeyi seç, oynat'a bas ve ekranı kilitle. Önce Çince kelimeyi, ardından anlamını duyarsın.",
+      "faq": [
+        [
+          "Dinleyerek Çince Öğren ne zaman indirilebilecek?",
+          "Uygulama henüz yayınlanmadı. Android sürümü hazırlanıyor."
+        ],
+        [
+          "Uygulamada hangi kelimeler var?",
+          "Tayvan'ın TBCL listesindeki 7 seviyenin tamamı, toplam 13.290 kelime. Her kelimede pinyin ve örnek cümle var; anlamlar Türkçe dahil 14 dilde."
+        ],
+        [
+          "Telaffuz Çin anakarasına mı, Tayvan'a mı göre?",
+          "Çin anakarasının standart telaffuzu esas alınıyor; Tayvan'da farklı söylenen kelimelerde not bulunuyor. Geleneksel ve basitleştirilmiş karakterler arasında geçiş yapabilirsin."
+        ]
+      ]
     }
   },
   "summary": "Özetle",
@@ -47,5 +67,7 @@
   "faq_free_a": "Evet. {app} Google Play'den ücretsiz indirilebilir.",
   "faq_device_q": "{app} hangi telefonlarda çalışır?",
   "faq_device_a": "{app} bir Android uygulamasıdır, Google Play'den indirilebilir.",
-  "faq_start_q": "{app} ile nasıl başlarım?"
+  "faq_start_q": "{app} ile nasıl başlarım?",
+  "coming_soon": "Henüz yayınlanmadı. Android sürümü hazırlanıyor.",
+  "tbcl_note": "TBCL kelime listesinin kaynağı: National Academy for Educational Research (Tayvan), TBCL kelime listesi, 2026 revizyonu, coct.naer.edu.tw, CC BY lisanslıdır."
 }

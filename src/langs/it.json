@@ -4,7 +4,7 @@
   "site_name": "LC Lab",
   "home_title": "LC Lab | Guide per principianti su Qi Men Dun Jia, I Ching, tarocchi e vocabolario inglese",
   "home_description": "Guide semplici di LC Lab: le Otto Porte del Qi Men Dun Jia e la scelta del momento, come consultare l'I Ching, come imparare le carte e le stese dei tarocchi e come memorizzare parole inglesi ascoltando. Esercitati con quattro app Android.",
-  "home_lead": "Un piccolo studio di app gestito da una sola persona. Queste guide spiegano le basi del Qi Men Dun Jia, dell'I Ching, dei tarocchi e del vocabolario inglese. Quando vuoi metterti alla prova, prova l'app corrispondente.",
+  "home_lead": "Un piccolo studio di app gestito da una sola persona. Queste guide spiegano le basi del Qi Men Dun Jia, dell'I Ching, dei tarocchi, del vocabolario inglese e dello studio del cinese. Quando vuoi metterti alla prova, prova l'app corrispondente.",
   "articles": "Guide",
   "download": "Gratis su Google Play",
   "download_cta": "Vuoi esercitarti? {app} si scarica e si usa gratis",
@@ -38,6 +38,26 @@
       "sub": "Impara l'inglese ascoltando",
       "pitch": "Impara le parole inglesi fondamentali ascoltando, anche a schermo bloccato.",
       "first_step": "Primo passo dopo l'installazione: scegli un livello, premi play e blocca lo schermo. L'app continua a leggere le parole mentre sei in viaggio o fai le faccende."
+    },
+    "chinese": {
+      "name": "Impara il Cinese Ascoltando",
+      "sub": "Vocaboli cinesi a orecchio",
+      "pitch": "L'app che legge vocaboli cinesi in background: 13.290 parole nei 7 livelli TBCL, tutte con pinyin e frase di esempio, in caratteri tradizionali o semplificati.",
+      "first_step": "Primo passo dopo l'installazione: scegli il livello 1 del TBCL, premi play e blocca lo schermo. Senti prima la parola cinese, poi il significato.",
+      "faq": [
+        [
+          "Quando si potrà scaricare Impara il Cinese Ascoltando?",
+          "L'app non è ancora disponibile. La versione Android è in preparazione."
+        ],
+        [
+          "Quali parole contiene?",
+          "Tutti i 7 livelli della lista TBCL di Taiwan, in totale 13.290 parole. Ognuna ha il pinyin e una frase di esempio, con i significati in 14 lingue, italiano compreso."
+        ],
+        [
+          "La pronuncia è quella della Cina continentale o di Taiwan?",
+          "Segue lo standard della Cina continentale, con una nota quando a Taiwan si dice in modo diverso. Puoi passare dai caratteri tradizionali ai semplificati."
+        ]
+      ]
     }
   },
   "summary": "In breve",
@@ -47,5 +67,7 @@
   "faq_free_a": "Sì. {app} si scarica gratis da Google Play.",
   "faq_device_q": "Su quali telefoni funziona {app}?",
   "faq_device_a": "{app} è un'app per Android, da scaricare su Google Play.",
-  "faq_start_q": "Come si inizia con {app}?"
+  "faq_start_q": "Come si inizia con {app}?",
+  "coming_soon": "Non ancora disponibile. La versione Android è in preparazione.",
+  "tbcl_note": "Fonte della lista TBCL: National Academy for Educational Research (Taiwan), lista di vocaboli TBCL, revisione 2026, coct.naer.edu.tw, con licenza CC BY."
 }

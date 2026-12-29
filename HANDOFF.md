@@ -6,7 +6,7 @@
 - `build.py`：產生 `_site/`。原有手寫頁面（`index.html`、`tarot-cards/`、`terms/`、`app-ads.txt`）原樣複製，網址不變
 - `src/langs/<語言>.json`：每種語言一檔，介面文字、App 名稱與介紹；`order` 決定語言列表順序，`dir` 可設 `rtl`（阿拉伯文）。各語言分檔，平行的語言 PR 不會互相衝突
 - `src/style.css` 依 `lang` 切換中日韓泰阿字型
-- `src/content/<語言>/<app>/<slug>.md`：文章。app 只能是 `qimen`、`iching`、`tarot`、`english`（`build.py` 的 `PLAY`）
+- `src/content/<語言>/<app>/<slug>.md`：文章。app 只能是 `qimen`、`iching`、`tarot`、`english`、`chinese`（`build.py` 的 `PLAY`）
   - 語言 JSON 的 `apps` 沒有某 App 時，該語首頁不顯示那張卡片（奇門目前只有 zh-TW）
   - 前置欄位：`title`、`description`（必填）、`order`（排序）
   - 不同語言用相同的 `<app>/<slug>` 配對，自動產生 hreflang
@@ -34,7 +34,10 @@
 - 奇門羅盤（com.lclab.qimen）：16 語 × 7 篇已上線（新手入門、八門、排盤、吉方位、擇時、值符值使、轉盤飛盤；2026-12-13 補齊 15 語）
 - 2026-12-21 加荷蘭語 nl、瑞典語 sv：謙卦 6＋塔羅 7＋奇門 7＝各 20 篇，網站 18 語。英文 App 在這兩語沒上架，所以不放。三款 App 介面在 nl/sv 是英文，語言 JSON 的 `ui_note` 會顯示在首頁卡片、落地頁、文末下載框，`faq_lang_q` 另加一題常見問題（其他語言沒有這兩鍵就不顯示）
 
+- 中文聽覺巡航（chinese）：16 語 × 6 篇（自學入門、拼音聲調、繁簡選擇、詞彙量、TBCL 與 HSK、用聽的學）。App 未上架，`build.py` 的 `UNRELEASED` 讓卡片、介紹頁、文末都只顯示 `coming_soon`，不放商店連結，JSON-LD 也不放下載網址與價格；常見問題用 `apps.chinese.faq`。內文出現 TBCL 時自動加 `tbcl_note`
+
 ## 待做
+- 中文聽覺巡航上架後：從 `UNRELEASED` 移除 `chinese`（下載按鈕、first_step、一般常見問題會自動出現），並更新各語 `home_title`、`home_description` 的 App 數量、根目錄 index.html 卡片
 - 目前無。新增奇門文章時：16 語同 slug；術語照 qimen-compass `tools/l10n/glossary.json`；不寫「占卜、算命」；不引用 App 內判讀文句（qimen-content）
 - th、ar 奇門文章建議日後請母語者校閱
 

@@ -4,7 +4,7 @@
   "site_name": "LC Lab",
   "home_title": "LC Lab | Hướng dẫn cơ bản về Kỳ Môn Độn Giáp, Kinh Dịch, Tarot và từ vựng tiếng Anh",
   "home_description": "Bài hướng dẫn cho người mới từ LC Lab: Bát Môn của Kỳ Môn Độn Giáp và cách chọn giờ, cách gieo quẻ Kinh Dịch, cách học bài Tarot và trải bài, cách học từ vựng tiếng Anh bằng cách nghe. Thực hành cùng bốn ứng dụng Android.",
-  "home_lead": "Một studio ứng dụng nhỏ do một người làm. Ở đây tổng hợp kiến thức nền tảng về Kỳ Môn Độn Giáp, Kinh Dịch, Tarot và từ vựng tiếng Anh. Khi muốn thực hành, hãy thử ứng dụng tương ứng.",
+  "home_lead": "Một studio ứng dụng nhỏ do một người làm. Ở đây tổng hợp kiến thức nền tảng về Kỳ Môn Độn Giáp, Kinh Dịch, Tarot, từ vựng tiếng Anh và cách học tiếng Trung. Khi muốn thực hành, hãy thử ứng dụng tương ứng.",
   "articles": "Bài hướng dẫn",
   "download": "Tải miễn phí trên Google Play",
   "download_cta": "Muốn thực hành? Tải và dùng {app} miễn phí",
@@ -38,6 +38,26 @@
       "sub": "Học từ vựng bằng cách nghe",
       "pitch": "Học từ vựng tiếng Anh cốt lõi bằng cách nghe, kể cả khi khóa màn hình.",
       "first_step": "Bước đầu sau khi cài: chọn cấp độ từ vựng, nhấn phát rồi khóa màn hình. Ứng dụng vẫn đọc to khi bạn đi lại hay làm việc nhà."
+    },
+    "chinese": {
+      "name": "Học Tiếng Trung Qua Nghe",
+      "sub": "Học từ vựng tiếng Trung bằng tai",
+      "pitch": "Ứng dụng đọc từ vựng tiếng Trung khi chạy nền: 13.290 từ theo 7 cấp TBCL, từ nào cũng có pinyin và câu ví dụ, đổi được giữa chữ phồn thể và giản thể.",
+      "first_step": "Bước đầu tiên sau khi cài: chọn TBCL cấp 1, bấm phát rồi khóa màn hình. Bạn sẽ nghe từ tiếng Trung trước, sau đó là nghĩa tiếng Việt.",
+      "faq": [
+        [
+          "Khi nào tải được Học Tiếng Trung Qua Nghe?",
+          "Ứng dụng chưa phát hành. Bản Android đang được chuẩn bị."
+        ],
+        [
+          "Ứng dụng có những từ nào?",
+          "Toàn bộ 7 cấp trong danh sách từ TBCL của Đài Loan, tổng cộng 13.290 từ. Từ nào cũng có pinyin và câu ví dụ, nghĩa có 14 ngôn ngữ, trong đó có tiếng Việt."
+        ],
+        [
+          "Ứng dụng dạy giọng Đài Loan hay Trung Quốc đại lục?",
+          "Phát âm theo chuẩn Trung Quốc đại lục, kèm ghi chú ở những từ Đài Loan đọc hoặc nói khác. Bạn có thể chọn chữ phồn thể hoặc giản thể."
+        ]
+      ]
     }
   },
   "summary": "Tóm tắt",
@@ -47,5 +67,7 @@
   "faq_free_a": "Có. {app} được tải miễn phí trên Google Play.",
   "faq_device_q": "{app} dùng được trên điện thoại nào?",
   "faq_device_a": "{app} là ứng dụng Android, tải trên Google Play.",
-  "faq_start_q": "Bắt đầu dùng {app} như thế nào?"
+  "faq_start_q": "Bắt đầu dùng {app} như thế nào?",
+  "coming_soon": "Chưa phát hành. Bản Android đang được chuẩn bị.",
+  "tbcl_note": "Nguồn danh sách từ TBCL: Viện Nghiên cứu Giáo dục Quốc gia Đài Loan, danh sách từ TBCL bản chỉnh sửa 2026, coct.naer.edu.tw, giấy phép CC BY."
 }
